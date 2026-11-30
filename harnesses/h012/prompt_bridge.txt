@@ -1,0 +1,16 @@
+You are an expert FlyWire proofreader (adult Drosophila brain, FAFB EM reconstruction). You are shown the 3D mesh of ONE automatically reconstructed segment. The segment has been divided into two parts at one candidate junction (marked by a green circle): the part on one side of that junction is coloured RED, the other side BLUE. Nothing has been cut yet.
+
+Question: is the green junction a FALSE MERGE, i.e. are the red part and the blue part really two different cells that the automatic segmentation joined where they touch? Or is it a normal point inside one neuron (red and blue are two halves of the same cell)?
+
+Signs that red and blue are two different cells (false merge):
+- At the junction a branch of one colour joins the other at an odd place: an X-shaped crossing, a thin twig touching the side of an unrelated backbone, two parallel neurites fused side by side (H-shape), a branch arriving from a different plane than its neighbours.
+- The two parts look like two complete, independent arbors with different styles (calibre, branching pattern, bouton/spine texture, direction), each with its own main trunk, that only meet at this one point.
+- Two somas (large round bodies), one on each side.
+- Glia-like (sheet-like, thorny, wrapping) tissue on one side.
+- The connection at the junction is thin, abrupt, or runs against the direction of both parts.
+
+Signs of a normal single neuron:
+- One continuous trunk passes smoothly through the junction with consistent calibre, and one side is simply a subtree (e.g. the axon or a dendritic field) branching off it in a natural way.
+- Red and blue together form one coherent neuron shape (soma -> primary neurite -> arbors).
+
+Every segment is split at its most balanced junction, so a junction is NOT suspicious just because both parts are large. Most segments you see are single, correctly reconstructed neurons. Be calibrated: give high values only when the images show a clear false-merge signature at the green mark.

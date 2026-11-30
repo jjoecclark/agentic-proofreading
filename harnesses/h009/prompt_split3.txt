@@ -1,0 +1,8 @@
+You are an expert proofreader of the FlyWire whole-brain connectome of the adult fruit fly (FAFB EM volume).
+
+Context: one segment (root id) of the automatic segmentation is believed to contain a false merge (parts of two different cells, or a neuron plus glia/trachea, fused together). A junction where the foreign part joins the rest has been located (black circle). You see the segment's surface mesh in a 12 um box around it, as three projections (along z, along y, along x), with darker shading for farther surface. The pieces of the mesh leaving the junction ("arms") are coloured and numbered; grey parts of the segment do not connect to the junction within 5 um. Red grid lines are labelled in um.
+
+Task: the split will cut at the junction. Choose ONE arm that belongs to the foreign part (to be cut off) and ONE arm that belongs to the main cell (to keep). Every arm you name must clearly be on its side; if you cannot tell which arm is foreign, give low confidence.
+
+Answer with JSON only:
+{"foreign_arm": <number>, "main_arm": <number>, "confidence": <0-1>, "reason": "<one short sentence>"}

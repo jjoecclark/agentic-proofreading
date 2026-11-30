@@ -1,0 +1,482 @@
+{
+"t_028595c7": {
+"c": [
+699053,
+275885,
+203401
+],
+"verified": true,
+"res": null,
+"interval_nm": 498
+},
+"t_03a00a3f": {
+"c": [
+329520,
+250341,
+186584
+],
+"verified": false,
+"res": "too_far",
+"interval_nm": 529
+},
+"t_0d3d50b8": {
+"c": [
+246941,
+245270,
+168337
+],
+"verified": false,
+"res": "sides_not_separated",
+"interval_nm": 379
+},
+"t_0df0b3e5": {
+"c": [
+254752,
+284901,
+178698
+],
+"verified": true,
+"res": null,
+"interval_nm": 250
+},
+"t_174bd8bc": {
+"c": [
+643147,
+193320,
+189488
+],
+"verified": true,
+"res": null,
+"interval_nm": 359
+},
+"t_2304c5eb": {
+"c": [
+591007,
+308070,
+125829
+],
+"verified": true,
+"res": null,
+"interval_nm": 909
+},
+"t_24234195": {
+"c": [
+276254,
+279794,
+170352
+],
+"verified": false,
+"res": "too_far",
+"interval_nm": 520
+},
+"t_33ce0fba": {
+"c": [
+241263,
+275874,
+216549
+],
+"verified": true,
+"res": null,
+"interval_nm": 345
+},
+"t_3e4ba717": {
+"c": [
+452073,
+291096,
+164496
+],
+"verified": true,
+"res": null,
+"interval_nm": 703
+},
+"t_4bac8d5d": {
+"c": [
+551823,
+308976,
+148737
+],
+"verified": true,
+"res": null,
+"interval_nm": 937
+},
+"t_50658122": {
+"c": [
+243522,
+336031,
+234102
+],
+"verified": true,
+"res": null,
+"interval_nm": 364
+},
+"t_59f814a1": {
+"c": [
+503149,
+310830,
+185695
+],
+"verified": true,
+"res": null,
+"interval_nm": 1511
+},
+"t_5d1aec27": {
+"c": [
+778782,
+334684,
+192736
+],
+"verified": true,
+"res": null,
+"interval_nm": 201
+},
+"t_5ffa360b": {
+"c": [
+599640,
+289072,
+88280
+],
+"verified": false,
+"res": "sides_not_separated",
+"interval_nm": 446
+},
+"t_63b9fc08": {
+"c": [
+730081,
+254884,
+180344
+],
+"verified": true,
+"res": null,
+"interval_nm": 296
+},
+"t_6497c338": {
+"c": [
+851597,
+286932,
+200077
+],
+"verified": true,
+"res": null,
+"interval_nm": 529
+},
+"t_67920d82": {
+"c": [
+245133,
+251146,
+221865
+],
+"verified": true,
+"res": null,
+"interval_nm": 399
+},
+"t_6e7e8d43": {
+"c": [
+703520,
+338247,
+176125
+],
+"verified": true,
+"res": null,
+"interval_nm": 281
+},
+"t_724e8afd": {
+"c": [
+844767,
+347822,
+189641
+],
+"verified": true,
+"res": null,
+"interval_nm": 406
+},
+"t_7b681125": {
+"c": [
+492713,
+160818,
+40140
+],
+"verified": true,
+"res": null,
+"interval_nm": 371
+},
+"t_7b919fc3": {
+"c": [
+784395,
+332662,
+165722
+],
+"verified": true,
+"res": null,
+"interval_nm": 261
+},
+"t_80149505": {
+"c": [
+685868,
+346264,
+176130
+],
+"verified": false,
+"res": "sides_not_separated",
+"interval_nm": 202
+},
+"t_896bc989": {
+"c": [
+491217,
+307531,
+197880
+],
+"verified": false,
+"res": "too_far",
+"interval_nm": 623
+},
+"t_93c3dd16": {
+"c": [
+344751,
+192824,
+182394
+],
+"verified": false,
+"res": "too_far",
+"interval_nm": 362
+},
+"t_9530af2d": {
+"c": [
+436246,
+206126,
+209061
+],
+"verified": false,
+"res": "too_far",
+"interval_nm": 795
+},
+"t_95e14e3c": {
+"c": [
+439027,
+79747,
+118706
+],
+"verified": true,
+"res": null,
+"interval_nm": 468
+},
+"t_97340ebf": {
+"c": [
+367164,
+245733,
+179711
+],
+"verified": true,
+"res": null,
+"interval_nm": 338
+},
+"t_9d3d9f71": {
+"c": [
+752782,
+266014,
+189480
+],
+"verified": false,
+"res": "too_far",
+"interval_nm": 432
+},
+"t_a2f1e1e1": {
+"c": [
+370653,
+241900,
+156843
+],
+"verified": false,
+"res": "too_far",
+"interval_nm": 338
+},
+"t_a40158c1": {
+"c": [
+638391,
+241202,
+158138
+],
+"verified": true,
+"res": null,
+"interval_nm": 561
+},
+"t_a68669f5": {
+"c": [
+689725,
+291418,
+163505
+],
+"verified": true,
+"res": null,
+"interval_nm": 197
+},
+"t_a869354a": {
+"c": [
+720815,
+324269,
+201545
+],
+"verified": false,
+"res": "too_far",
+"interval_nm": 358
+},
+"t_b00a0eb6": {
+"c": [
+566132,
+201960,
+50656
+],
+"verified": false,
+"res": "too_far",
+"interval_nm": 518
+},
+"t_b69f558e": {
+"c": [
+581653,
+157473,
+37518
+],
+"verified": false,
+"res": "sides_not_separated",
+"interval_nm": 855
+},
+"t_b8300b29": {
+"c": [
+760515,
+210416,
+203475
+],
+"verified": false,
+"res": "too_far",
+"interval_nm": 301
+},
+"t_bb0565ee": {
+"c": [
+661777,
+146728,
+129474
+],
+"verified": false,
+"res": "sides_not_separated",
+"interval_nm": 472
+},
+"t_c65ba56e": {
+"c": [
+519065,
+204932,
+113608
+],
+"verified": false,
+"res": "too_far",
+"interval_nm": 367
+},
+"t_cb05b5b6": {
+"c": [
+431684,
+120306,
+117009
+],
+"verified": true,
+"res": null,
+"interval_nm": 727
+},
+"t_d488c805": {
+"c": [
+720397,
+354268,
+145587
+],
+"verified": true,
+"res": null,
+"interval_nm": 187
+},
+"t_d5c762ea": {
+"c": [
+715449,
+364760,
+127052
+],
+"verified": false,
+"res": "too_far",
+"interval_nm": 277
+},
+"t_e480ed69": {
+"c": [
+348596,
+149998,
+158325
+],
+"verified": false,
+"res": "too_far",
+"interval_nm": 342
+},
+"t_e881d563": {
+"c": [
+834246,
+269685,
+129529
+],
+"verified": true,
+"res": null,
+"interval_nm": 351
+},
+"t_ea707f24": {
+"c": [
+478707,
+282486,
+78674
+],
+"verified": false,
+"res": "too_far",
+"interval_nm": 248
+},
+"t_ef9fbc0a": {
+"c": [
+300936,
+259975,
+206697
+],
+"verified": true,
+"res": null,
+"interval_nm": 707
+},
+"t_f2275499": {
+"c": [
+719714,
+263482,
+122306
+],
+"verified": true,
+"res": null,
+"interval_nm": 536
+},
+"t_f230a32a": {
+"c": [
+391658,
+137524,
+109904
+],
+"verified": true,
+"res": null,
+"interval_nm": 650
+},
+"t_fac071b2": {
+"c": [
+293366,
+233018,
+173840
+],
+"verified": false,
+"res": "too_far",
+"interval_nm": 462
+},
+"t_fcd91924": {
+"c": [
+345678,
+195947,
+202954
+],
+"verified": false,
+"res": "too_far",
+"interval_nm": 437
+}
+}

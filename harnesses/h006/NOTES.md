@@ -1,0 +1,220 @@
+# FlyWire proofreading harness — NOTES
+
+## v6 (round 6) = h005 + gap-face merge rule; new split locators measured, all off
+Base: **h005** (rejected in round 5 at val 68.8% vs 68.0%, i.e. +0.8 pp over h000, so a better base than
+h000). h005's own notes follow below. The round-6 changes:
+
+1. **Gap-face merge rule (gapface.py)**, a re-implementation of h002's rule (h002's code was lost). It runs
+   after the <100-L2 gate and before the contact rules. Near-contacts are vertices within 300 nm,
+   clustered at 1 um, max 30 clusters. For each one, take a 2x2x1.2 um seg cutout: if no z-section
+   holds both A and B, and A's last face and B's first face overlap with IoU >= 0.1, merge with one
+   point on each face. If there are several, take the one with the largest overlap·IoU.
+   Offline (dev_scripts/gf.py, all 250 merge/no_merge train tasks): it fires on **16/50 merges and
+   0/200 no_merges**. score_train on those 16: **16/16 hits**, including 5 h005 misses (t_15593586,
+   t_1e8b41c4, t_c16d4aed, t_ed835aeb, t_e730f44e). Wall time ≤ 52 s.
+   Caveat: in round 2 (h002 = h000 + this rule) val merges stayed at 19/25, so val gain may be small.
+2. Split code path: splitllm import removed. The split path is `none` (SPLIT_METHOD="off"). The
+   BIG_SPLIT_L2 gate and the two locators below are still in the code.
+
+### Measured (score_train 045304_f9ffca, all 250 merge/no_merge train tasks; split kinds = none)
+| | merge | no_merge | split | no_split | score |
+|---|---|---|---|---|---|
+| h000 | 28/50 | 196/200 | 0/50 | 200/200 | 63.5% |
+| h005 | 34/50 | 198/200 | 0/50 | 200/200 | 66.75% |
+| **v6** | **38/50** | 198/200 | 0/50 | 200/200 | **68.75%** |
+Gap-face adds 5 hits. t_2104601b was lost to LLM sampling: P = 0.783 on a contact with ratio 1.02,
+below 0.82; h005 had it as a hit, so this is noise. LLM spend $0.62 for 250 tasks.
+Merge misses left: 7 `none` (single contacts of 202 and 1517 vertices, which the >= 140 veto drops,
+plus multi-contact pairs with no interface >= 0.88) and 4 `too_far` (two of them huge-segment pairs).
+
+### Split experiments this round (all failed, now off)
+* **Hypothesis from selection**: every train split segment has >= 251 L2 nodes, every merge segment
+  >= 101. So the task builder likely requires both pieces of the edit to be >= ~100 L2 nodes. That
+  means the cut separates two *big* parts, not a small twig. (Earlier notes said "small pieces"; that
+  was inferred from `sides_not_separated`, which says nothing about piece size.) This is still unverified.
+* **Neck locator (neck.py)**: candidates are L2 articulation nodes whose removal leaves two
+  components of >= 60 nodes each (10–170 per segment, from the block-cut tree). For each one, take a
+  32 nm supervoxel cutout of its L2 chunk, keep the root's svs, and take the piece. Run a sv-graph
+  max-flow/min-cut (capacity = interface area) between the chunk faces that lead to each big
+  component. neck ratio = cut area / smaller face area.
+  * As a detector it is useless. The best ratio on no_split segments (0.06–0.79, 17 tasks) is no
+    higher than on split segments (0.18–0.85, 10 tasks).
+  * As a locator on the 8 train splits with >= 2000 L2 nodes: **0/8**, all `sides_not_separated`.
+    It is also slow: 400–900 s per task, and ~4–10 s per candidate when the world service is loaded.
+* **Most balanced L2 bridge** on the same 8 big splits: **0/8** (`sides_not_separated`).
+* The >= 2000 L2 gate is still free on train (0/200 no_split), but no locator has hit anything
+  behind it. Five rounds of split work have produced 2/50 hits at best (balanced bridge, h000, all sizes).
+
+### Ideas for next rounds
+* Splits: do not retry LLM overview localization, global bridges/Fiedler cuts, or neck min-cuts.
+  If you try again, first check the ">= 100 L2 per side" hypothesis by placing points far apart
+  (partition-level probes, not location search).
+* Merges: the remaining misses are a small residue. t_2104601b-type cases, where an interface ratio
+  >= 1.0 gets an LLM score just below 0.82, could use a ratio-dependent threshold. Check against
+  no_merge interface ratios first (99th percentile 0.93).
+* dev_scripts/: gf.py (gap-face offline check), nk.py/an.py (neck analysis), br.py (bridge stats).
+
+---
+# Round-5 notes (h005, the base of v6)
+
+
+## v5 (round 5) = h004 + two size priors; LLM split locator built, measured 0/50, disabled
+Base: h004's code (h000 + single-contact size veto + h003 multi-contact EM/LLM check; val 68.5% in
+round 4, not kept). h004's own notes follow below.
+
+Changes to 2-segment tasks (harness.py):
+1. **Small-segment gate**: if either segment has < 100 L2 nodes -> none. Every train merge segment has
+   >= 101 L2 nodes (the task builder evidently selects edit tasks with 100+ L2 chunks, as API.md says),
+   while no_merge segments go down to 16. Never costs a train merge. It fixed no train FP (the 2 left
+   have >= 149), but may fix a val one.
+2. **Huge-segment rule**: if a segment has >= 8000 L2 nodes, the pair is a merge whatever the contact
+   count (train: 4/50 merges have a segment with 9175–20200 L2 nodes, 0/200 no_merge; the largest
+   no_merge segment is 4983, and the largest no_split is 1914). Location: the best LLM-checked contact if
+   mean P(same) >= 0.82, else the largest contact cluster. Train: +1 hit (t_fd852a49, largest cluster);
+   t_35aa2f95 and t_f446907d are too_far (true join not at the largest contact).
+   (Choosing the LLM's best contact even below 0.82 lost t_fd852a49: P=0.70 on a wrong cluster.)
+
+### Measured (score_train 025417_770129, all 250 merge/no_merge train tasks; split kinds: none)
+| | merge | no_merge | split | no_split | score |
+|---|---|---|---|---|---|
+| h000 | 28/50 | 196/200 | 0/50 | 200/200 | 63.5% |
+| h004 | 33/50 | 198/200 | 0/50 | 200/200 | 66.25% |
+| **v5** | **34/50** (9 none, 7 too_far) | 198/200 | 0/50 | 200/200 | **66.75%** |
+LLM spend $0.65 for the 250 tasks. The expected val gain is small (+0 to +1 merge on top of h004).
+
+### Split: LLM visual locator (splitllm.py, prompt_split{1,2,3}.txt) — 0/50, disabled
+First attempt with Claude on splits in any round. Pipeline: (1) the whole mesh projected along z and y
+with a labelled um grid; Claude names the foreign part (2nd soma, glia, trachea, crossing neurite) +
+junction xyz + confidence. (2) 24 um zoom box, three projections, shaded surface splats (triangles
+sampled ~1 per pixel, Lambert shading; much more readable than vertex point clouds) -> refined junction.
+(3) Mesh "arms" around the junction (mesh components within r_in+4 um after removing an r_in ball,
+r_in 1→3 um until >= 2 arms), coloured/numbered -> Claude picks one foreign and one main arm; source
+and sink = arm vertices ~0.6 um beyond the ball, snapped into the segment.
+Result on all 50 train split tasks (score_train 024630_fd7625, $1.95): **0/50**: 40
+`sides_not_separated`, 2 `too_far`, 8 abstained. Both points are within ~2 um of each other, so
+`sides_not_separated` means the human's cut is elsewhere. What Claude sees as foreign
+(thick tubes, dense glia-like blobs, extra somas, parallel fused axons) is not what the proofreader cut
+right after T. Repeated stage-1 calls on one task also gave different foreign parts (low
+consistency). Together with h000–h004 (balanced bridge 2/50, Fiedler cut 0/11, all
+sides_not_separated), this says that the human split edits mostly remove small pieces that you cannot see
+at overview scale, and they are not at the globally "most anomalous" place. The code is kept
+(SPLIT_ENABLED=False) because the renderer (surface_samples/shaded_image) is reusable.
+Observed: split segments are all >= 251 L2 nodes (selection; 69/200 no_split are >= 251), and
+>= 2000 L2 nodes means split on train (8 vs 0).
+
+### Ideas for next rounds
+* Splits stay at 0 after 5 rounds. A locator would need a *small-piece* candidate generator with
+  high recall at 2 um, and none exists yet. Don't retry overview-level LLM localization.
+* Merge misses left (train): 9 none (multi-contact, no bright interface or LLM < 0.82), 7 too_far
+  (tiny single contacts 3–6 vertices where the join is across a gap elsewhere: h002's gap-face rule
+  fixed these on train but gained 0 on val; 2 gaps of ~3.8 um; 2 huge-segment pairs).
+* dev_scripts/runlocal.py runs the harness locally (SPLIT_DEBUG=<dir> dumps the split prompt images).
+
+---
+# Round-4 notes (h004, the base of v5)
+
+## v4 (round 4) = h000 + large-single-contact veto + h003's multi-contact LLM check
+2-segment tasks (contacts = vertices of the bigger mesh within 60 nm of the other, clustered at 1 um):
+* 0 contacts: merge at closest vertex pair (gap <= 6 um) — unchanged from h000.
+* 1 contact: merge at it, **unless the contact has >= 140 contact vertices → none** (new).
+  Train: the 4 no_merge FPs of h000 had 191/159/74/35; every single-contact merge *hit* had <= 121;
+  the two single-contact merges with >= 202 were too_far misses anyway (big side-by-side touch, real
+  join elsewhere). So this veto cannot lose a hit on train (threshold sits in the 121–159 gap).
+  It replaces h003's EM boundary-ratio veto (< 0.77), which lost >= 2 val merges.
+* >= 2 contacts: h003's check (iface.py, prompt_membrane.txt): EM boundary ratio on the 10 largest
+  clusters; clusters with ratio >= 0.88 (≤ 3) rendered (3 sections, EM | tinted A/B) and judged by
+  claude-opus-5-5 (effort low, 3 samples, cached system prompt); merge if mean P(same) >= 0.82.
+  Evidence that it is safe: in h003 it made 0 FPs on 200 train and 100 val no_merge tasks.
+1-segment tasks: always none (still).
+
+### Measured (score_train request 020320_153c4b: all 250 merge/no_merge train tasks + 6 split/no_split)
+| | merge | no_merge | split | no_split | score |
+|---|---|---|---|---|---|
+| h000 | 28/50 | 196/200 | 0/50 | 200/200 | 63.5% |
+| **v4** | **33/50** (12 none, 5 too_far) | **198/200** | 0/50 (none) | 200/200 (none) | **66.25%** |
+LLM spend $0.63 for 256 tasks (≈ $0.015 on tasks that reach the LLM), max wall ≈ 80 s.
+Val expectation is modest: val merge was already 19/25; the veto should fix ~2 of the 4 val no_merge
+FPs (+0.5 pp); the LLM check gained between 0 and 1 val merges in h003 (decomposition unknown).
+
+### Explored this round, dropped (scripts in dev_scripts/, caches in /work/.tmp, not kept)
+* **Split size gate**: L2 node count ≥ 2000 → 8/50 split vs 0/200 no_split on train (≥1500: 10 vs 3;
+  largest no_split 1914). Firing a split there is nearly free, BUT localization failed:
+  - Spectral (Fiedler) sweep cut of the L2 graph (split_big.py, unused): 0/11 on big split tasks,
+    **all `sides_not_separated`** → the human edit cuts off a *small* piece elsewhere; the big
+    bisection is not the edit (the segments remain multi-error tangles after the edit).
+  - Bridge candidates attaching at branch blocks with ≥20-node pieces (split_big.bridge_candidates):
+    30–450 per big segment, too many for an LLM to pick one within 2 um. Not attempted.
+* "Manual merge edges" (L2 edges between non-adjacent chunks, tolerant to centroids on chunk
+  faces): 3/50 split vs 23/200 no_split segments have any; no signal. Approximate-L2 fraction: same
+  in split / no_split (~3%). Task timestamps: same month distribution for all kinds (no leak).
+* Soma detector by voxelizing the mesh (400 nm, slice hole filling, EDT ≥ 1.6 um): fires on dense
+  arbors/glia; 0 detected somas in 89/200 no_split. Unreliable.
+* Better LLM render for multi-contact merges (iface.render_pair_v2: 4 spread sections, thin A/B
+  outlines instead of tint, 1.8 um crop): on the 39 bright-interface candidates (10 merge, 29
+  no_merge) no better separation than v1 (no_merge t_2eb4c7a6 still 0.80 > two true merges at 0.78).
+  Kept the v1 render. The judge seems to be at its limit on these images.
+
+### Ideas for next rounds
+* Split remains 0. A hit needs the small removed piece's attachment point within 2 um. Possible
+  route: per-piece "does this piece belong to the same cell" scoring (glia texture, calibre jump,
+  direction) over bridge candidates — but candidate counts are large; need a strong prior first.
+* The h002 gap-face rule (+5 train merges, +0 val) is not included; code was not kept.
+
+
+---
+# Earlier notes (h000 / v1)
+## v1 design (current)
+Deterministic geometry only. **No Claude calls** (cost $0/task), wall time ≤ ~30 s/task.
+
+* `harness.py` — entry point `run(...)`. Any exception → `{"action": "none"}` (never crashes).
+* `geom.py` — mesh vertices (deduplicated), contact detection, clustering, closest pair, snapping a
+  point to the nearest 16×16×40 voxel of a given root (`world.segmentation` cutout).
+* **2-segment tasks**: fetch both meshes; "contact" = vertices of the bigger mesh within 60 nm of the
+  smaller mesh; single-linkage cluster contacts at 1 µm.
+  * 0 contact clusters → merge at the closest vertex pair (if gap ≤ 6 µm), each point snapped onto its own segment.
+  * exactly 1 contact cluster → merge at the cluster center (snapped onto each segment).
+  * ≥ 2 clusters → `none`.
+  Rationale: no-merge pairs are two proofread neurons that synapse, so they always touch, usually at many
+  places (train: 0/200 with no contact, 4/200 with one cluster, median 7 clusters). True merge pairs
+  touch at most once in 35/50 train cases (16 have no contact at all: the split crosses a missing /
+  misaligned section; gaps were 60–320 nm except two at ~3.8 µm).
+* **1-segment tasks**: always `none` (see "split" below).
+* `split_heur.py` — L2-graph utilities (graph build, linear-time bridge subtree sizes). Not used by `run`.
+* `data/train_labels.txt` — kind of each train task (from an all-`none` score_train run; kinds are reported).
+* `dev_scripts/` — exploration scripts (expect /work/tasks, /work/world_tokens.json, write to /work/.tmp).
+
+## Measured (score_train, train set)
+| version | merge | no_merge | split | no_split | est. score |
+|---|---|---|---|---|---|
+| all `none` | 0/50 | 200/200 | 0/50 | 200/200 | 50% |
+| contact rule, 1-cluster only if < 25 contact pts | 23/50 | 200/200 | 0 | (none) | 61.5% |
+| **v1: 1-cluster any size** | 28/50 (7 too_far) | 196/200 | 0/50 | 200/200 (none) | **63.5%** |
+(no_split verified on 15 tasks in the final run; always `none` by construction.)
+
+Two-cluster rule would be bad: ncl==2 is 4 merges vs 16 no_merge; a merge guess is worth it only if
+P(merge)·P(location right)·4 > P(no_merge) (per-kind weighting: 50 merges vs 200 no_merges).
+
+## What I tried that did not work
+* **Contact "endness"** (does a segment end at the contact? mesh-vertex offset / asymmetry within
+  1–4 µm): mild shift for true merge sites (13 positives found by trying top-k clusters) vs 1669
+  no-merge contacts; not separable enough to gate multi-contact pairs. Among 22 multi-contact merges the
+  true site was the 1st/2nd/3rd largest contact cluster in 7/4/2 cases.
+* **Split location**: most balanced L2 bridge → 2/50 hits. Extreme-to-extreme L2 pair is on opposite
+  sides of the true cut in 7/16 (so the removed piece often contains an extremity), but where the cut is
+  along that path is unknown.
+* **Split detection**: split segments are larger (median 564 L2 nodes vs 186 for no_split) and slightly
+  leafier; cycles/degree stats do not differ. Soma detector (L2 centroid distance to mesh surface > 2 µm)
+  finds almost no somas (2/50 split, 3/200 no_split) — not useful.
+* A split guess on a no_split task costs 1/4 of what a split hit gains, so a split rule needs >~20–25%
+  location-correct precision among the tasks it fires on. Nothing reached that.
+* Deliberately NOT done: using the `sides_not_separated` vs `too_far` miss reasons to binary-search true
+  cut locations on train (would reconstruct the location signal that task v4 removed).
+
+## Ideas for next versions
+* Merge, multi-contact pairs (22/50 merges missed): a learned/LLM judgment per contact cluster with EM +
+  mask views. Literature (guide) says LLMs are near chance on fly merge judgments, and with 200
+  no-merges × ~7 clusters, per-cluster specificity must be ~99% to pay. Try only with worked examples
+  and measure precision first.
+* Gap merges > 2 µm (2 misses): points at the closest pair are each ~1.9 µm from the gap midpoint.
+* Split: candidate generation (X-crossings, perpendicular branches, twig-to-twig junctions) on a mesh
+  skeleton, then LLM multiple choice with EM views; gate with segment size.

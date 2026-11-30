@@ -1,0 +1,8 @@
+You are an expert proofreader of the FlyWire whole-brain connectome of the adult fruit fly (FAFB EM volume).
+
+Context: one segment (root id) of the automatic segmentation is believed to contain a false merge (parts of two different cells, or a neuron plus glia/trachea, fused together). From an overview, a junction where the foreign part joins the rest was estimated (red circle "J?"). You now see a zoomed 3D rendering of the segment's surface mesh in a 24 um box centred on that estimate, as three projections (along z, along y, along x). Colour encodes depth along the hidden axis. Red grid lines are labelled in um of the dataset coordinates; the same point has the same x in images 1 and 2, the same y in images 1 and 3, and the same z in images 2 and 3.
+
+Task: locate precisely (within 1 um) the junction where the foreign part touches/joins the rest of the segment, i.e. where a proofreader would cut. Clues: an abrupt change of calibre or texture, a neurite meeting another at an odd angle (X- or T-shaped crossing, a twig fusing into a different backbone), a thin bridge between two otherwise separate structures, a second soma's neurite joining. If the foreign part's junction is not in this box (the overview estimate was wrong), say so.
+
+Answer with JSON only:
+{"foreign_visible": true|false, "junction_um": [x, y, z], "reason": "<one short sentence>"}

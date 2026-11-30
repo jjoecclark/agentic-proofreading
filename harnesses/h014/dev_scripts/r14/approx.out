@@ -1,0 +1,100 @@
+{"t": "t_028595c7", "kind": "split", "n": 377, "na": 12, "dmin_ap": 12717.62127915437, "frac_ap_within5": 0.0, "frac_all_within5": 0.0636604774535809}
+{"t": "t_03a00a3f", "kind": "split", "n": 327, "na": 6, "dmin_ap": 9588.714668817714, "frac_ap_within5": 0.0, "frac_all_within5": 0.07339449541284404}
+{"t": "t_0d20a0df", "kind": "split", "n": 1307, "na": 126}
+{"t": "t_0d3d50b8", "kind": "split", "n": 1585, "na": 51, "dmin_ap": 7931.640813854344, "frac_ap_within5": 0.0, "frac_all_within5": 0.013249211356466877}
+{"t": "t_0df0b3e5", "kind": "split", "n": 286, "na": 7, "dmin_ap": 4449.819434538889, "frac_ap_within5": 0.14285714285714285, "frac_all_within5": 0.055944055944055944}
+{"t": "t_174bd8bc", "kind": "split", "n": 2569, "na": 136, "dmin_ap": 6219.55054646234, "frac_ap_within5": 0.0, "frac_all_within5": 0.027247956403269755}
+{"t": "t_2304c5eb", "kind": "split", "n": 2008, "na": 61, "dmin_ap": 9112.403744347592, "frac_ap_within5": 0.0, "frac_all_within5": 0.01045816733067729}
+{"t": "t_24234195", "kind": "split", "n": 619, "na": 22, "dmin_ap": 5971.929671387633, "frac_ap_within5": 0.0, "frac_all_within5": 0.03715670436187399}
+{"t": "t_33ce0fba", "kind": "split", "n": 263, "na": 4, "dmin_ap": 2342.8935101707034, "frac_ap_within5": 0.25, "frac_all_within5": 0.07984790874524715}
+{"t": "t_3e4ba717", "kind": "split", "n": 823, "na": 27, "dmin_ap": 10938.288760130627, "frac_ap_within5": 0.0, "frac_all_within5": 0.020656136087484813}
+{"t": "t_4bac8d5d", "kind": "split", "n": 4901, "na": 158, "dmin_ap": 6819.930938066748, "frac_ap_within5": 0.0, "frac_all_within5": 0.001836359926545603}
+{"t": "t_50658122", "kind": "split", "n": 342, "na": 15, "dmin_ap": 2092.097751062316, "frac_ap_within5": 0.4, "frac_all_within5": 0.15204678362573099}
+{"t": "t_59f814a1", "kind": "split", "n": 7126, "na": 274, "dmin_ap": 10284.197489352293, "frac_ap_within5": 0.0, "frac_all_within5": 0.004911591355599214}
+{"t": "t_5d1aec27", "kind": "split", "n": 383, "na": 14, "dmin_ap": 3219.9211170461926, "frac_ap_within5": 0.07142857142857142, "frac_all_within5": 0.0835509138381201}
+{"t": "t_5ffa360b", "kind": "split", "n": 918, "na": 37, "dmin_ap": 9446.255554451192, "frac_ap_within5": 0.0, "frac_all_within5": 0.013071895424836602}
+{"t": "t_63b9fc08", "kind": "split", "n": 363, "na": 12, "dmin_ap": 5687.354481654893, "frac_ap_within5": 0.0, "frac_all_within5": 0.06336088154269973}
+{"t": "t_6497c338", "kind": "split", "n": 739, "na": 39, "dmin_ap": 5317.9817600288925, "frac_ap_within5": 0.0, "frac_all_within5": 0.017591339648173207}
+{"t": "t_67920d82", "kind": "split", "n": 346, "na": 10, "dmin_ap": 12162.558859055935, "frac_ap_within5": 0.0, "frac_all_within5": 0.023121387283236993}
+{"t": "t_6e7e8d43", "kind": "split", "n": 339, "na": 9, "dmin_ap": 5948.745918258738, "frac_ap_within5": 0.0, "frac_all_within5": 0.07669616519174041}
+{"t": "t_724e8afd", "kind": "split", "n": 499, "na": 19, "dmin_ap": 6479.364629344454, "frac_ap_within5": 0.0, "frac_all_within5": 0.02004008016032064}
+{"t": "t_7b681125", "kind": "split", "n": 343, "na": 8, "dmin_ap": 12242.81687357938, "frac_ap_within5": 0.0, "frac_all_within5": 0.03206997084548105}
+{"t": "t_7b919fc3", "kind": "split", "n": 454, "na": 10, "dmin_ap": 9743.041055029995, "frac_ap_within5": 0.0, "frac_all_within5": 0.04185022026431718}
+{"t": "t_80149505", "kind": "split", "n": 559, "na": 16, "dmin_ap": 2792.530751845, "frac_ap_within5": 0.3125, "frac_all_within5": 0.06797853309481217}
+{"t": "t_896bc989", "kind": "split", "n": 484, "na": 19, "dmin_ap": 3388.12425982283, "frac_ap_within5": 0.05263157894736842, "frac_all_within5": 0.02066115702479339}
+{"t": "t_93c3dd16", "kind": "split", "n": 573, "na": 21, "dmin_ap": 9310.151287707413, "frac_ap_within5": 0.0, "frac_all_within5": 0.0506108202443281}
+{"t": "t_9530af2d", "kind": "split", "n": 1457, "na": 73, "dmin_ap": 8248.407422042148, "frac_ap_within5": 0.0, "frac_all_within5": 0.012354152367879203}
+{"t": "t_95e14e3c", "kind": "split", "n": 548, "na": 15, "dmin_ap": 6812.035672249523, "frac_ap_within5": 0.0, "frac_all_within5": 0.020072992700729927}
+{"t": "t_97340ebf", "kind": "split", "n": 417, "na": 11, "dmin_ap": 5098.653351621387, "frac_ap_within5": 0.0, "frac_all_within5": 0.03117505995203837}
+{"t": "t_9d3d9f71", "kind": "split", "n": 4012, "na": 352, "dmin_ap": 5955.773669306113, "frac_ap_within5": 0.0, "frac_all_within5": 0.01869391824526421}
+{"t": "t_a2f1e1e1", "kind": "split", "n": 682, "na": 24, "dmin_ap": 9163.099148213993, "frac_ap_within5": 0.0, "frac_all_within5": 0.021994134897360705}
+{"t": "t_a40158c1", "kind": "split", "n": 542, "na": 18, "dmin_ap": 7120.794969664553, "frac_ap_within5": 0.0, "frac_all_within5": 0.014760147601476014}
+{"t": "t_a68669f5", "kind": "split", "n": 341, "na": 13, "dmin_ap": 10167.59470081297, "frac_ap_within5": 0.0, "frac_all_within5": 0.0469208211143695}
+{"t": "t_a869354a", "kind": "split", "n": 411, "na": 18, "dmin_ap": 6746.800945633419, "frac_ap_within5": 0.0, "frac_all_within5": 0.012165450121654502}
+{"t": "t_afa9fcb1", "kind": "split", "n": 2512, "na": 110}
+{"t": "t_b00a0eb6", "kind": "split", "n": 1170, "na": 39, "dmin_ap": 17273.27878545356, "frac_ap_within5": 0.0, "frac_all_within5": 0.003418803418803419}
+{"t": "t_b69f558e", "kind": "split", "n": 2669, "na": 92, "dmin_ap": 6523.709220987705, "frac_ap_within5": 0.0, "frac_all_within5": 0.017609591607343576}
+{"t": "t_b8300b29", "kind": "split", "n": 357, "na": 11, "dmin_ap": 9784.519303471172, "frac_ap_within5": 0.0, "frac_all_within5": 0.0196078431372549}
+{"t": "t_bb0565ee", "kind": "split", "n": 611, "na": 23, "dmin_ap": 6869.813752933917, "frac_ap_within5": 0.0, "frac_all_within5": 0.022913256955810146}
+{"t": "t_c65ba56e", "kind": "split", "n": 1029, "na": 38, "dmin_ap": 3931.4527849129768, "frac_ap_within5": 0.10526315789473684, "frac_all_within5": 0.022351797862001945}
+{"t": "t_cb05b5b6", "kind": "split", "n": 990, "na": 34, "dmin_ap": 16781.879423950108, "frac_ap_within5": 0.0, "frac_all_within5": 0.007070707070707071}
+{"t": "t_d488c805", "kind": "split", "n": 251, "na": 9, "dmin_ap": 13494.74927518107, "frac_ap_within5": 0.0, "frac_all_within5": 0.08764940239043825}
+{"t": "t_d5c762ea", "kind": "split", "n": 425, "na": 11, "dmin_ap": 6791.109555882603, "frac_ap_within5": 0.0, "frac_all_within5": 0.07529411764705882}
+{"t": "t_e480ed69", "kind": "split", "n": 569, "na": 12, "dmin_ap": 7878.928670828287, "frac_ap_within5": 0.0, "frac_all_within5": 0.01054481546572935}
+{"t": "t_e881d563", "kind": "split", "n": 1699, "na": 100, "dmin_ap": 4507.197577209146, "frac_ap_within5": 0.01, "frac_all_within5": 0.017068864037669218}
+{"t": "t_ea707f24", "kind": "split", "n": 2420, "na": 87, "dmin_ap": 7459.549651285927, "frac_ap_within5": 0.0, "frac_all_within5": 0.019421487603305785}
+{"t": "t_ef9fbc0a", "kind": "split", "n": 469, "na": 15, "dmin_ap": 19902.389052573562, "frac_ap_within5": 0.0, "frac_all_within5": 0.1044776119402985}
+{"t": "t_f2275499", "kind": "split", "n": 554, "na": 21, "dmin_ap": 12791.643991293691, "frac_ap_within5": 0.0, "frac_all_within5": 0.009025270758122744}
+{"t": "t_f230a32a", "kind": "split", "n": 675, "na": 23, "dmin_ap": 17561.779978122948, "frac_ap_within5": 0.0, "frac_all_within5": 0.011851851851851851}
+{"t": "t_fac071b2", "kind": "split", "n": 486, "na": 16, "dmin_ap": 3525.142833985596, "frac_ap_within5": 0.125, "frac_all_within5": 0.03497942386831276}
+{"t": "t_fcd91924", "kind": "split", "n": 769, "na": 26, "dmin_ap": 11258.531387352437, "frac_ap_within5": 0.0, "frac_all_within5": 0.033810143042912875}
+{"t": "t_00654e7a", "kind": "no_split", "n": 124, "na": 5}
+{"t": "t_01fdc4bc", "kind": "no_split", "n": 39, "na": 1}
+{"t": "t_02498c44", "kind": "no_split", "n": 140, "na": 2}
+{"t": "t_02ea08cf", "kind": "no_split", "n": 1793, "na": 64}
+{"t": "t_03b80295", "kind": "no_split", "n": 127, "na": 3}
+{"t": "t_042b28b2", "kind": "no_split", "n": 943, "na": 22}
+{"t": "t_0573602a", "kind": "no_split", "n": 99, "na": 2}
+{"t": "t_088e735a", "kind": "no_split", "n": 118, "na": 2}
+{"t": "t_096496cd", "kind": "no_split", "n": 868, "na": 28}
+{"t": "t_0aaeacd3", "kind": "no_split", "n": 214, "na": 5}
+{"t": "t_0b4ee75b", "kind": "no_split", "n": 1046, "na": 51}
+{"t": "t_0c06e20c", "kind": "no_split", "n": 315, "na": 10}
+{"t": "t_0c8a8ada", "kind": "no_split", "n": 91, "na": 2}
+{"t": "t_0cd8119c", "kind": "no_split", "n": 361, "na": 17}
+{"t": "t_0ecc78d3", "kind": "no_split", "n": 241, "na": 4}
+{"t": "t_107b735f", "kind": "no_split", "n": 361, "na": 11}
+{"t": "t_10cbc2b1", "kind": "no_split", "n": 1565, "na": 45}
+{"t": "t_10d90ba5", "kind": "no_split", "n": 127, "na": 8}
+{"t": "t_13941974", "kind": "no_split", "n": 43, "na": 0}
+{"t": "t_13e266d9", "kind": "no_split", "n": 91, "na": 3}
+{"t": "t_1576b31b", "kind": "no_split", "n": 160, "na": 8}
+{"t": "t_15c94be4", "kind": "no_split", "n": 39, "na": 0}
+{"t": "t_18a9c17a", "kind": "no_split", "n": 93, "na": 2}
+{"t": "t_1ade0cf0", "kind": "no_split", "n": 49, "na": 3}
+{"t": "t_1bd7429b", "kind": "no_split", "n": 236, "na": 6}
+{"t": "t_1d3a7822", "kind": "no_split", "n": 120, "na": 3}
+{"t": "t_1e0dddd7", "kind": "no_split", "n": 423, "na": 10}
+{"t": "t_1f7366d8", "kind": "no_split", "n": 408, "na": 15}
+{"t": "t_1fb83ae8", "kind": "no_split", "n": 112, "na": 6}
+{"t": "t_2186e0b9", "kind": "no_split", "n": 30, "na": 1}
+{"t": "t_23d70f93", "kind": "no_split", "n": 66, "na": 0}
+{"t": "t_242138f1", "kind": "no_split", "n": 146, "na": 11}
+{"t": "t_24362807", "kind": "no_split", "n": 225, "na": 9}
+{"t": "t_267affc6", "kind": "no_split", "n": 584, "na": 19}
+{"t": "t_270f8b42", "kind": "no_split", "n": 150, "na": 4}
+{"t": "t_27fc1856", "kind": "no_split", "n": 177, "na": 3}
+{"t": "t_2829aa07", "kind": "no_split", "n": 157, "na": 4}
+{"t": "t_2969b632", "kind": "no_split", "n": 554, "na": 21}
+{"t": "t_2a18361f", "kind": "no_split", "n": 313, "na": 6}
+{"t": "t_2a73c55e", "kind": "no_split", "n": 106, "na": 1}
+{"t": "t_2ae69529", "kind": "no_split", "n": 686, "na": 21}
+{"t": "t_2bd83465", "kind": "no_split", "n": 672, "na": 18}
+{"t": "t_2f5f6b10", "kind": "no_split", "n": 185, "na": 4}
+{"t": "t_2fd00b0c", "kind": "no_split", "n": 379, "na": 10}
+{"t": "t_307f231e", "kind": "no_split", "n": 62, "na": 2}
+{"t": "t_309a0998", "kind": "no_split", "n": 450, "na": 15}
+{"t": "t_36b3312e", "kind": "no_split", "n": 21, "na": 1}
+{"t": "t_3749409a", "kind": "no_split", "n": 172, "na": 2}
+{"t": "t_3872e408", "kind": "no_split", "n": 198, "na": 12}
+{"t": "t_39212cbf", "kind": "no_split", "n": 363, "na": 8}

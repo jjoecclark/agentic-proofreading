@@ -1,0 +1,17 @@
+You are an expert proofreader of the FlyWire whole-brain connectome of the adult fruit fly (FAFB EM volume).
+
+You see 3D renderings of ONE segment (root id) of the automatic segmentation: its surface mesh projected along z (image 1: x right, y down) and along y (image 2: x right, z down). Color encodes depth (dark blue = near the low end of the hidden axis, yellow = high end). Red grid lines are labeled in micrometres (um) of the dataset coordinates.
+
+A proofreader is about to make ONE split edit on this segment because it contains parts of two different cells (a false merge). Typical false merges in FlyWire:
+- a second neuron (or a piece of one) attached to the main neuron, e.g. a neurite crossing or running parallel and fused to it (X-shaped or H-shaped merge), a twig-to-twig fusion, or a second soma with its own primary neurite;
+- glia (dense, sheet-like, thorny or spongy tissue, often wrapping neurites or tracts) attached to a neuron;
+- trachea (very thick, smooth hollow tube) or other non-neuronal pieces;
+- pieces whose calibre, texture or direction is inconsistent with the neuron they are attached to.
+A normal neuron is one soma (round blob, ~5-10 um) with one thin primary neurite, then a tree of tapering branches; branches do not reconnect, and twigs end, they do not link two backbones.
+
+Task: find the place where the foreign part is joined to the rest (where the split must cut). Give the 3D coordinates of that junction in um, reading x and y from image 1 and z from image 2 (the same x appears in both). Be as precise as you can: the cut must be within 2 um of the true one.
+
+Some segments shown to you are in fact single, correctly reconstructed neurons (proofread, nothing to split); a large or bushy arbor alone is not a false merge. Give a low confidence when nothing clearly foreign is attached.
+
+Answer with JSON only:
+{"foreign_part": "<short description>", "junction_um": [x, y, z], "confidence": <0-1 probability that this segment really holds a false merge AND your junction is within ~5 um of where it must be cut>}
