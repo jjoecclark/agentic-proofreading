@@ -242,6 +242,24 @@ Tests: `.venv/bin/python -m pytest -q` → 72 passed, 5 skipped (live); `--live`
   export and uploads only changed files; `runs/dashboard/synced.json` records what was uploaded.
 - The dashboard holds raw root ids and true locations: share it only with people who may see them.
 
+## Run paused in round 8; split focus; looser keep rule; restart from h007 (2026-11-23, user request)
+
+- Rounds 0-7: h000 stayed best (val 68.0%). Every harness answered `none` on every 1-segment task
+  (split 0/25 val in all rounds); revisions gained +0.5 to +0.8 pp val, below the 2-pp bar.
+- `meta_revise.md` version 4: points the meta-agent at splits (largest headroom), suggests Claude on
+  EM/segmentation renders, and asks it to use its session and probe budget.
+- Keep rule (loop_version 3, config_version 3): keep if val gains >= 0.5 pp with train not dropping, or
+  train gains >= 2 pp with val not dropping. Replayed on rounds 1-7 it keeps h002, h004, h006.
+- Paused during round 8's meta session (no h008 written). `runs/loop_state.json` best set to h007 (user;
+  recorded under `overrides`; the previous state is `runs/loop_state.before_restart_2026-11-23.json`).
+
+## Meta-agent may start from any harness (2026-11-23, user request)
+
+- Paused after round 9 (h009 kept: val 69.5%, +0.7 pp over h007; train 69.8%, test 67.8%). Revision
+  sessions now get every earlier harness in `/work/past_harnesses/` (meta_version 3), and
+  `meta_revise.md` version 5 says the meta-agent may start from any of them (it must say which in
+  NOTES.md); the revision is still compared against the current best. Restarted from best = h009.
+
 ## Files added beyond PLAN.md Section 9 (for the user to confirm)
 
 `PROGRESS.md`; `__init__.py` files; `outer/config.py` (config loading, CSV hash check, token secret);

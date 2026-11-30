@@ -189,3 +189,25 @@ def test_meta_session_and_two_rounds(meta_env):
     tr1 = (env.root / "runs/meta/round_001/transcript.jsonl").read_text()
     assert "Feedback for round 1" in tr1
     assert (env.root / "runs/report.md").exists()
+
+
+def test_revision_workdir_holds_every_past_harness():
+    """A revision session starts from the best harness but sees every earlier one in /work/past_harnesses."""
+    from outer.create import prepare_workdir
+    from tests.conftest import harness_copy
+
+    env, servers = make_env(n_strips=4)
+    try:
+        for name in ("h000", "h001", "h002"):
+            harness_copy("trivial", env.root).rename(env.root / "harnesses" / name)
+            (env.root / "harnesses" / name / "NOTES.md").write_text(f"notes of {name}\n")
+        work = env.root / "work_rev"
+        prepare_workdir(env.cfg, work, env.root / "harnesses" / "h001", None)
+        assert (work / "harness" / "NOTES.md").read_text() == "notes of h001\n"
+        assert sorted(p.name for p in (work / "past_harnesses").iterdir()) == ["h000", "h001", "h002"]
+        assert (work / "past_harnesses" / "h002" / "NOTES.md").read_text() == "notes of h002\n"
+        first = env.root / "work_first"  # round 0 has nothing to start from
+        prepare_workdir(env.cfg, first, None, None)
+        assert not (first / "past_harnesses").exists()
+    finally:
+        close_env(env, servers)

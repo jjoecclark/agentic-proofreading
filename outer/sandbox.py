@@ -205,7 +205,10 @@ def meta_main() -> int:
         allowed_tools=list(conf["tools"]), disallowed_tools=["WebFetch", "WebSearch"],
         permission_mode="bypassPermissions", system_prompt={"type": "preset", "preset": "claude_code",
                                                             "append": conf.get("system_append", "")},
-        setting_sources=[], env=env, max_turns=conf.get("max_turns"))
+        setting_sources=[], env=env, max_turns=conf.get("max_turns"),
+        # the SDK's default 1 MiB per message is too small: reading a feedback image or a large file
+        # crashed round 1 ("JSON message exceeded maximum buffer size of 1048576 bytes")
+        max_buffer_size=64 * 1024 * 1024)
     log_path = os.path.join(out, "agent_messages.jsonl")
 
     async def go() -> int:

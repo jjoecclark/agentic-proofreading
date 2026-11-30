@@ -1,6 +1,6 @@
 # All settings for the outer harness (PLAN.md Section 10). Paths are relative to this file
 # unless they start with "/" or "~".
-config_version: "2"   # 2: proofread-neuron negatives, per-kind score, test every round
+config_version: "3"   # 2: proofread-neuron negatives, per-kind score, test every round; 3: val-or-train keep rule
 
 data:
   # operations_v3.csv = the source's operations.csv (kept as data/operations.csv, sha256 00a51c046bee2682)
@@ -60,10 +60,13 @@ budget_usd:                                  # placeholders until Phase 5 measur
   total: 500                                # set by the user before Phase 6
   ask_above: 20.00                           # ask the user before any step expected to cost more
 
-# Keep a revision if its val score (mean of the per-kind hit rates: merge, split, no_merge, no_split)
-# beats the best's by at least accept_min_gain_pp percentage points on the same tasks. Every evaluated
-# harness is also run on test (recorded only; never used to decide, never shown to the meta-agent).
-loop: {max_rounds: 101, accept_min_gain_pp: 2.0, plateau_rounds: 101, evaluate_test_every_round: true}
+# Keep a revision if, against the best harness on the same tasks (score = mean of the per-kind hit rates:
+# merge, split, no_merge, no_split), its val score gains >= accept_min_gain_pp points with train not
+# dropping, or its train score gains >= accept_min_train_gain_pp points with val not dropping (user,
+# 2026-11-23). Every evaluated harness is also run on test (recorded only; never used to decide, never
+# shown to the meta-agent).
+loop: {max_rounds: 101, accept_min_gain_pp: 0.5, accept_min_train_gain_pp: 2.0, plateau_rounds: 101,
+       evaluate_test_every_round: true}
 
 # Services run on the vis node. Sandboxed code reaches them only through these Unix sockets,
 # which are bound into containers that have no network (PLAN.md Section 7, vis-node variant).

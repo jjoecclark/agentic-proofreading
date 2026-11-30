@@ -28,7 +28,7 @@ from services.aliases import alias_state
 from services.llm.ledger import summarize as ledger_summary
 from services.tokens import run_token, world_token
 
-META_VERSION = "1"
+META_VERSION = "3"  # 2: a crashed session that changed nothing is not ok; 3: /work/past_harnesses
 
 SYSTEM_APPEND = """
 You are the meta-agent of an automated research loop. You run inside a sandbox with no network
@@ -72,6 +72,17 @@ def example_tasks(cfg: Config, train: list[str]) -> list[str]:
     return by[(2, False)][:2] + by[(1, False)][:1] + by[(2, True)][:1] + by[(1, True)][:1]
 
 
+def tree_digest(d: Path) -> str:
+    """sha256 over a folder's file paths and contents (caches ignored)."""
+    import hashlib
+
+    h = hashlib.sha256()
+    for p in sorted(Path(d).rglob("*")):
+        if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc":
+            h.update(str(p.relative_to(d)).encode() + b"\0" + p.read_bytes())
+    return h.hexdigest()
+
+
 def worst_case_usd(cfg: Config) -> float:
     return float(cfg["budget_usd"]["meta_session"]) + float(cfg["budget_usd"]["meta_probe"])
 
@@ -87,12 +98,18 @@ def new_session_dir(cfg: Config, round_k: int) -> tuple[str, Path]:
 
 
 def prepare_workdir(cfg: Config, work: Path, start_harness: Path | None, feedback_dir: Path | None) -> list[str]:
-    """Assemble /work for the meta-agent. Only train tasks, never truth/, the CSV, val or test."""
+    """Assemble /work for the meta-agent. Only train tasks, never truth/, the CSV, val or test.
+
+    In a revision (start_harness given), /work/past_harnesses/<hNNN>/ also holds a copy of every earlier
+    harness (code and NOTES.md), so the meta-agent may start from any of them (user, 2026-11-23); the
+    copies are scratch: only /work/harness is kept."""
     secret = token_secret(cfg)
     train = task_ids(cfg, "train")
     (work / "harness").mkdir(parents=True)
     if start_harness is not None:
         copy_tree(start_harness, work / "harness")
+        for h in sorted(p for p in (cfg.root / "harnesses").glob("h[0-9][0-9][0-9]") if p.is_dir()):
+            copy_tree(h, work / "past_harnesses" / h.name)
     (work / "TASK.md").write_text(render_task_md(cfg))
     (work / "docs").mkdir()
     shutil.copy(ROOT / "outer" / "prompts" / "proofreading_guide.md", work / "docs" / "proofreading_guide.md")
@@ -159,7 +176,12 @@ def run_meta_session(cfg: Config, round_k: int, out_name: str, prompt: str, star
                               "meta_requests": meta_cost["requests"], "probe_requests": probe_cost["requests"]}
     if (out / "error.json").exists():
         result["error"] = json.loads((out / "error.json").read_text()).get("message")
-    if (work / "harness" / "harness.py").exists():
+    unchanged = start_harness is not None and tree_digest(work / "harness") == tree_digest(start_harness)
+    if result.get("exit_code") not in (0, None) and unchanged:
+        # the session crashed before changing anything: evaluating a copy of the start harness wastes a round
+        result["ok"] = False
+        result["why"] = f"the meta-agent session failed and left the harness unchanged: {result.get('error')}"
+    elif (work / "harness" / "harness.py").exists():
         copy_tree(work / "harness", out_dir)
         result["scan"] = scan_harness(out_dir)
         result["has_notes"] = (out_dir / "NOTES.md").exists()

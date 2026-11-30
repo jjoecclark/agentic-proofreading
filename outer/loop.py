@@ -1,12 +1,15 @@
 """The outer loop (PLAN.md Section 8.4). Plain code, not an agent.
 
 Each round: check the budget in the ledger; create (round 0) or revise (from the best harness);
-evaluate on train and val; keep the revision only if its val score (mean of the per-kind hit rates,
-outer/score.py) beats the best's by at least loop.accept_min_gain_pp percentage points on the same
-tasks. With loop.evaluate_test_every_round (the user's approval, 2026-11-20), each evaluated harness is
-also run on test, for the record only: test results never decide anything and never reach the
-meta-agent (outer/feedback.py takes only train and aggregate val). Stop after loop.max_rounds, after loop.plateau_rounds rounds
-in a row with nothing kept, or when budget_usd.total would be exceeded. State: runs/loop_state.json.
+evaluate on train and val; keep the revision if, against the best harness on the same tasks (score =
+mean of the per-kind hit rates, outer/score.py), either its val score gains at least
+loop.accept_min_gain_pp points and its train score does not drop, or its train score gains at least
+loop.accept_min_train_gain_pp points and its val score does not drop (user, 2026-11-23: the old 2-point
+val bar rejected clear gains; replayed on rounds 1-7 this rule keeps h002, h004 and h006).
+With loop.evaluate_test_every_round (the user's approval, 2026-11-20), each evaluated harness is also
+run on test, for the record only: test results never decide anything and never reach the meta-agent
+(outer/feedback.py takes only train and aggregate val). Stop after loop.max_rounds, after
+loop.plateau_rounds rounds in a row with nothing kept, or when budget_usd.total would be exceeded. State: runs/loop_state.json.
 
     .venv/bin/python -m outer.loop --yes             # run rounds within budget_usd.total
     .venv/bin/python -m outer.loop --final --yes     # at the end: best and h000 on test (reuses
@@ -29,7 +32,7 @@ from outer.feedback import short
 from outer.score import paired_gain
 from services.llm.ledger import summarize as ledger_summary
 
-LOOP_VERSION = "2"  # 2: per-kind score keep rule (accept_min_gain_pp); test recorded every round
+LOOP_VERSION = "3"  # 2: per-kind score keep rule; test every round; 3: val-or-train keep rule
 
 
 def state_path(cfg: Config):
@@ -121,12 +124,18 @@ def decide(cfg: Config, st: dict[str, Any], name: str) -> tuple[bool, str, dict[
     if st["best"] is None:
         return True, "first harness", None
     g = paired_gain(load_scores(cfg, name, "val"), load_scores(cfg, st["best"], "val"))
-    need = float(cfg["loop"]["accept_min_gain_pp"])
-    if g["score_gain_pp"] is None:
-        return False, "no val scores to compare", g
-    msg = (f"val score {100 * g['new_score']:.1f}% vs {100 * g['best_score']:.1f}% "
-           f"({g['score_gain_pp']:+.1f} pp {'>=' if g['score_gain_pp'] >= need else '<'} +{need:g} pp)")
-    return g["score_gain_pp"] >= need, msg, g
+    gt = paired_gain(load_scores(cfg, name, "train"), load_scores(cfg, st["best"], "train"))
+    need_val = float(cfg["loop"]["accept_min_gain_pp"])
+    need_train = float(cfg["loop"]["accept_min_train_gain_pp"])
+    v, t = g["score_gain_pp"], gt["score_gain_pp"]
+    if v is None or t is None:
+        return False, "no val or train scores to compare", g
+    g = {**g, "train_score_gain_pp": t, "train_new_score": gt["new_score"], "train_best_score": gt["best_score"]}
+    kept = (v >= need_val and t >= 0) or (v >= 0 and t >= need_train)
+    why = (f"val {v:+.1f} pp, train {t:+.1f} pp: "
+           + ("kept" if kept else "rejected")
+           + f" (keep if val >= +{need_val:g} with train >= 0, or train >= +{need_train:g} with val >= 0)")
+    return kept, why, g
 
 
 def run_rounds(cfg: Config, yes: bool, allow_scan_hits: bool, ev: Evaluator | None = None,

@@ -24,6 +24,9 @@ def revise(cfg: Config, round_k: int, state: dict[str, Any], **kw: Any) -> dict[
     fb = build_feedback(cfg, round_k, best, state, rejected)
     tmpl = (ROOT / "outer" / "prompts" / "meta_revise.md").read_text().split("-->", 1)[-1].strip()
     prompt = fill(tmpl, round=round_k, best=best, accept_min_gain_pp=cfg["loop"]["accept_min_gain_pp"],
+                         accept_min_train_gain_pp=cfg["loop"]["accept_min_train_gain_pp"],
+                         per_task_usd=float(cfg["budget_usd"]["per_task"]),
+                         session_hours=float(cfg["limits"]["meta_wall_s"]) / 3600,
                          n_val=len(task_ids(cfg, "val")))
     return run_meta_session(cfg, round_k, f"h{round_k:03d}", prompt, start_harness=cfg.root / "harnesses" / best,
                             feedback_dir=fb, **kw)

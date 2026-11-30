@@ -102,7 +102,8 @@ def _score(b: dict[str, Any] | None) -> str:
 def readme(round_k: int, best: str, rows: list[dict[str, Any]], train_summary: dict[str, Any] | None,
            rejected: str | None) -> str:
     lines = [f"# Feedback for round {round_k}", "",
-             f"`/work/harness/` is a copy of **{best}**, the best harness so far (highest validation score).", "",
+             f"`/work/harness/` is a copy of **{best}**, the current best harness (the last revision kept,"
+             " or the one the user chose).", "",
              "Score = the mean of the hit rates of the four task kinds (merge, split, no_merge, no_split).", "",
              "## Files", "",
              f"- `train/<task_id>/`: {best}'s result on each train task: `score.json` (hit, miss_reason,"
