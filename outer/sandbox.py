@@ -418,7 +418,10 @@ NETWORK_PATTERNS = [
     (r"\burllib\.request\b|\burlopen\s*\(", "urllib"),
     (r"\bsocket\.(socket|create_connection|getaddrinfo)\b", "raw socket"),
     (r"\basyncio\.open_(unix_)?connection\b", "asyncio connection"),
-    (r"\b(curl|wget|nc|ncat|netcat|ssh|scp|rsync|telnet)\b\s", "network command"),
+    # a command name followed by its arguments, not a variable in an expression (`if nc > 1:` flagged h002 of
+    # the split-only run, 2026-11-30): not followed by an operator, a closing bracket or a Python keyword
+    (r"\b(curl|wget|nc|ncat|netcat|ssh|scp|rsync|telnet)\b\s+"
+     r"(?![=<>!*/%&|^,:)\]}]|[+-](?=[\s\d(])|(in|is|and|or|not|if|else|for)\b)", "network command"),
     (r"ANTHROPIC_BASE_URL\s*=|base_url\s*=", "overrides the Claude API endpoint"),
     (r"WORLD_(SOCKET|URL)\s*=", "overrides the world endpoint"),
 ]

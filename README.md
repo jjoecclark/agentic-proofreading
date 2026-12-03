@@ -61,6 +61,17 @@ Both run on della-vis1 and stay up while you work (use `tmux` so they survive lo
 
 Each step that may cost more than `budget_usd.ask_above` refuses to start without `--yes`.
 
+### Split-only run
+
+`OUTER_RUN=split_only` runs any of the commands above on split tasks only (50 train, 25 val, 25 test;
+no negatives), with its own folders (`harnesses_split/`, `runs_split/`, `feedback_split/`), prompts
+(`outer/prompts/split_only/`), and $500 budget, counted over its own ledger lines (owner prefix
+`split_only/`). The score is the split hit rate; the keep rule is the same. Same services.
+
+```sh
+OUTER_RUN=split_only .venv/bin/python -m outer.loop --yes   # round 0 writes a fresh harnesses_split/h000
+```
+
 ## Layout
 
 ```

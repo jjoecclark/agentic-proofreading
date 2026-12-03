@@ -1,0 +1,7 @@
+{
+ "glia_flagged_version": "1",
+ "source": "user, 2026-11-30: split tasks whose renders in runs_split/glia_review/ show glia",
+ "train": ["t_0d20a0df", "t_6e7e8d43", "t_9d3d9f71", "t_e881d563"],
+ "val": ["t_1bd9f5dc", "t_1c76cb53", "t_7df32265", "t_34197b9c", "t_49951597", "t_c3fa6bb0", "t_d79e4b29", "t_fdb64bdd"],
+ "test": ["t_8cea31bd", "t_66d69b58", "t_062130fe", "t_a24f00b7"]
+}

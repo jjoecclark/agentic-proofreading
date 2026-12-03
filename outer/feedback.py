@@ -27,7 +27,7 @@ from outer.config import Config
 from outer.evaluate import task_ids
 from outer.sandbox import copy_tree
 
-FEEDBACK_VERSION = "3"  # 2: per-kind score; test never included; 3: no distances, sanitized scores
+FEEDBACK_VERSION = "4"  # 2: per-kind score; test never included; 3: no distances, sanitized scores; 4: run profiles
 RUN_FILES = ("score.json", "decision.json", "transcript.jsonl", "error.json", "usage.json")
 LOG_TAIL_BYTES = 200_000
 
@@ -100,11 +100,12 @@ def _score(b: dict[str, Any] | None) -> str:
 
 
 def readme(round_k: int, best: str, rows: list[dict[str, Any]], train_summary: dict[str, Any] | None,
-           rejected: str | None) -> str:
+           rejected: str | None, kinds: list[str] | None = None) -> str:
     lines = [f"# Feedback for round {round_k}", "",
              f"`/work/harness/` is a copy of **{best}**, the current best harness (the last revision kept,"
              " or the one the user chose).", "",
-             "Score = the mean of the hit rates of the four task kinds (merge, split, no_merge, no_split).", "",
+             ("Score = the mean of the hit rates of the four task kinds (merge, split, no_merge, no_split)." if not kinds
+              else f"Score = the mean of the hit rates of the task kinds in this run ({', '.join(kinds)})."), "",
              "## Files", "",
              f"- `train/<task_id>/`: {best}'s result on each train task: `score.json` (hit, miss_reason,"
              " usd, wall_s; no distance to the true location), `decision.json`,"
@@ -136,11 +137,11 @@ def readme(round_k: int, best: str, rows: list[dict[str, Any]], train_summary: d
 
 
 def build_feedback(cfg: Config, round_k: int, best: str, state: dict[str, Any], rejected: str | None) -> Path:
-    d = cfg.root / "feedback" / f"round_{round_k:03d}"
+    d = cfg.feedback_dir / f"round_{round_k:03d}"
     if d.exists():
         shutil.rmtree(d)
     d.mkdir(parents=True)
-    runs = cfg.root / "runs"
+    runs = cfg.runs_dir
     for t in task_ids(cfg, "train"):
         src = runs / best / "train" / t
         if src.exists():
@@ -153,12 +154,12 @@ def build_feedback(cfg: Config, round_k: int, best: str, state: dict[str, Any], 
     (d / "history.json").write_text(json.dumps({"feedback_version": FEEDBACK_VERSION, "rounds": rows}, indent=1) + "\n")
     (d / "notes").mkdir()
     for r in state.get("rounds", []):
-        n = cfg.root / "harnesses" / str(r.get("harness")) / "NOTES.md"
+        n = cfg.harnesses_dir / str(r.get("harness")) / "NOTES.md"
         if n.exists():
             shutil.copy(n, d / "notes" / f"{r['harness']}_NOTES.md")
     if rejected:
         rd = d / "rejected" / rejected
-        copy_tree(cfg.root / "harnesses" / rejected, rd / "harness")
+        copy_tree(cfg.harnesses_dir / rejected, rd / "harness")
         rs = runs / rejected / "train" / "summary.json"
         if rs.exists():
             s = meta_summary(json.loads(rs.read_text()))
@@ -167,14 +168,14 @@ def build_feedback(cfg: Config, round_k: int, best: str, state: dict[str, Any], 
             src = runs / rejected / "train" / t
             if src.exists():
                 copy_run(src, rd / "train" / t, files=("score.json", "decision.json", "error.json"), with_media=False)
-    (d / "README.md").write_text(readme(round_k, best, rows, ts, rejected))
+    (d / "README.md").write_text(readme(round_k, best, rows, ts, rejected, cfg.kinds))
     assert_no_val_leak(cfg, d)
     return d
 
 
 def assert_no_val_leak(cfg: Config, d: Path) -> None:
-    """No val/test task id may appear anywhere in the feedback packet."""
-    held_out = set(task_ids(cfg, "val")) | set(task_ids(cfg, "test"))
+    """No val/test task id (of any kind, whatever the run evaluates) may appear anywhere in the feedback packet."""
+    held_out = set(task_ids(cfg, "val", all_kinds=True)) | set(task_ids(cfg, "test", all_kinds=True))
     for p in d.rglob("*"):
         if p.is_file() and p.suffix in (".json", ".jsonl", ".md", ".log", ".txt", ""):
             text = p.read_text(errors="replace")

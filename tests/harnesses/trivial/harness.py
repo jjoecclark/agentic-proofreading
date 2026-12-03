@@ -8,7 +8,7 @@ def run(state, world, llm, workdir, limits):
     info = world.info()
     assert info["t_utc"][:19] == state["timestamp_utc"][:19]
     r = llm.messages.create(model=limits.models[0], max_tokens=64,
-                            messages=[{"role": "user", "content": f"Task {state['task_id']} with {len(segs)} segments."}])
+                            messages=[{"role": "user", "content": f"A task with {len(segs)} segments."}])
     _ = r.content[0].text
     pos = []
     for s in segs:

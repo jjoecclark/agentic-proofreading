@@ -11,7 +11,7 @@ from typing import Any
 from outer.config import Config, load_config
 from services.llm.ledger import summarize as ledger_summary
 
-REPORT_VERSION = "3"  # 2: no-edit (negative) task columns; 3: per-kind score, test every round
+REPORT_VERSION = "4"  # 2: no-edit (negative) task columns; 3: per-kind score, test every round; 4: run profiles
 
 
 def _r(b: dict[str, Any] | None, k: str) -> str:
@@ -30,11 +30,13 @@ def _s(b: dict[str, Any] | None) -> str:
 
 
 def write_report(cfg: Config, st: dict[str, Any]) -> str:
-    led = ledger_summary(cfg.root / "ledger.jsonl")
-    lines = ["# Outer-harness report", "", f"report_version {REPORT_VERSION}. Best harness: **{st.get('best')}**. "
-             f"Total spend in the ledger: **${led['usd']:.2f}** ({led['requests']} requests).", "",
+    led = ledger_summary(cfg.root / "ledger.jsonl", owner_prefix=cfg.owner_prefix or None)
+    lines = ["# Outer-harness report", "", f"report_version {REPORT_VERSION}. Run **{cfg.run_name}** (task kinds: "
+             f"{', '.join(cfg.kinds) if cfg.kinds else 'all'}). Best harness: **{st.get('best')}**. "
+             f"Spend of this run in the ledger: **${led['usd']:.2f}** ({led['requests']} requests).", "",
              "## Rounds", "",
-             "Score = mean of the per-kind hit rates (merge, split, no-merge, no-split). Test is run every round "
+             "Score = mean of the per-kind hit rates over the kinds present (merge, split, no-merge, no-split). "
+             "Test is run every round "
              "for the record only: it never decides what is kept and the meta-agent never sees it.", "",
              "| round | harness | train score | val score | val merge | val split | val no-merge | val no-split | "
              "test score | test merge | test split | test no-merge | test no-split | meta $ | probe $ | eval $ | kept | why |",
@@ -57,7 +59,7 @@ def write_report(cfg: Config, st: dict[str, Any]) -> str:
                          f"{'-' if md is None else f'{md / 1000:.2f} µm'} | {(s.get('usd_per_task') or 0):.3f} | "
                          f"{s.get('miss_reasons')} |")
     text = "\n".join(lines) + "\n"
-    out = cfg.root / "runs" / "report.md"
+    out = cfg.runs_dir / "report.md"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(text)
     return text

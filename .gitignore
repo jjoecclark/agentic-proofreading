@@ -23,3 +23,10 @@ feedback/
 harnesses/*/dev/
 harnesses/*/devdata/
 archive/
+
+# the split_only run (OUTER_RUN=split_only; user, 2026-11-29): same rules as runs/, feedback/, harnesses/
+runs_split/*
+!runs_split/report.md
+feedback_split/
+harnesses_split/*/dev/
+harnesses_split/*/devdata/

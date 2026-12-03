@@ -22,13 +22,23 @@ from pathlib import Path
 from typing import Any
 
 from outer.config import ROOT, Config, load_config, token_secret
-from outer.evaluate import SCORE_TRAIN, Evaluator, ProbeServer, check_services, negative_ids, task_ids
+from outer.evaluate import (
+    SCORE_TRAIN,
+    Evaluator,
+    ProbeServer,
+    check_services,
+    describe_answer_hits,
+    negative_ids,
+    scan_answers,
+    task_identifiers,
+    task_ids,
+)
 from outer.sandbox import copy_tree, scan_harness
 from services.aliases import alias_state
 from services.llm.ledger import summarize as ledger_summary
 from services.tokens import run_token, world_token
 
-META_VERSION = "3"  # 2: a crashed session that changed nothing is not ok; 3: /work/past_harnesses
+META_VERSION = "5"  # 2: crashed+unchanged is not ok; 3: /work/past_harnesses; 4: run profiles; 5: answer scan, probe cap
 
 SYSTEM_APPEND = """
 You are the meta-agent of an automated research loop. You run inside a sandbox with no network
@@ -52,24 +62,33 @@ def fill(template: str, **values: Any) -> str:
 def render_task_md(cfg: Config) -> str:
     model = cfg["models"]["inner_allowed"][0]
     p = cfg["prices_usd_per_mtok"][model]
-    txt = re.sub(r"<!--.*?-->\n*", "", (ROOT / "outer" / "prompts" / "TASK.md").read_text(), flags=re.S)
+    txt = re.sub(r"<!--.*?-->\n*", "", cfg.prompt("TASK.md").read_text(), flags=re.S)
     return fill(txt, radius_um=cfg["scoring"]["hit_radius_um"], model=model, wall_s=float(cfg["limits"]["task_wall_s"]),
                       per_task_usd=float(cfg["budget_usd"]["per_task"]), in_price=p["input"], out_price=p["output"],
                       cache_read=p["cache_read"], cache_write=p["cache_write_5m"],
                       probe_usd=float(cfg["budget_usd"]["meta_probe"]), session_usd=float(cfg["budget_usd"]["meta_session"]),
                       parallel=int(cfg["limits"]["parallel_tasks"]), n_train=len(task_ids(cfg, "train")),
-                      n_train_negative=len(set(task_ids(cfg, "train")) & set(negative_ids(cfg))))
+                      n_train_negative=len(set(task_ids(cfg, "train")) & set(negative_ids(cfg))),
+                      n_val=len(task_ids(cfg, "val")), probe_task_runs=cfg["limits"].get("probe_task_runs"))
+
+
+def create_prompt(cfg: Config) -> str:
+    """The round-0 instructions (the run's meta_create.md), with {per_task_usd} filled in."""
+    txt = cfg.prompt("meta_create.md").read_text().split("-->", 1)[-1].strip()
+    return fill(txt, per_task_usd=float(cfg["budget_usd"]["per_task"]))
 
 
 def example_tasks(cfg: Config, train: list[str]) -> list[str]:
     """Example train tasks, chosen deterministically: two merges, one split, and one no-edit task of each
-    kind (2 segments: should not be merged; 1 segment: should not be split)."""
+    kind (2 segments: should not be merged; 1 segment: should not be split). In a run restricted to some
+    kinds (cfg.kinds), `train` holds only those, and the list is topped up to 3 from `train`."""
     neg = set(negative_ids(cfg))
     by: dict[tuple[int, bool], list[str]] = {(1, False): [], (2, False): [], (1, True): [], (2, True): []}
     for t in train:
         st = json.loads((cfg.root / "tasks" / f"{t}.json").read_text())
         by[(len(st["neuroglancer"]["layers"][1]["segments"]), t in neg)].append(t)
-    return by[(2, False)][:2] + by[(1, False)][:1] + by[(2, True)][:1] + by[(1, True)][:1]
+    ex = by[(2, False)][:2] + by[(1, False)][:1] + by[(2, True)][:1] + by[(1, True)][:1]
+    return ex + [t for t in train if t not in ex][:max(0, 3 - len(ex))]
 
 
 def tree_digest(d: Path) -> str:
@@ -91,7 +110,7 @@ def new_session_dir(cfg: Config, round_k: int) -> tuple[str, Path]:
     base = f"round_{round_k:03d}"
     for a in range(100):
         name = base if a == 0 else f"{base}_a{a}"
-        d = cfg.root / "runs" / "meta" / name
+        d = cfg.runs_dir / "meta" / name
         if not d.exists():
             return name, d
     raise SystemExit("too many attempts for this round")
@@ -108,11 +127,11 @@ def prepare_workdir(cfg: Config, work: Path, start_harness: Path | None, feedbac
     (work / "harness").mkdir(parents=True)
     if start_harness is not None:
         copy_tree(start_harness, work / "harness")
-        for h in sorted(p for p in (cfg.root / "harnesses").glob("h[0-9][0-9][0-9]") if p.is_dir()):
+        for h in sorted(p for p in cfg.harnesses_dir.glob("h[0-9][0-9][0-9]") if p.is_dir()):
             copy_tree(h, work / "past_harnesses" / h.name)
     (work / "TASK.md").write_text(render_task_md(cfg))
     (work / "docs").mkdir()
-    shutil.copy(ROOT / "outer" / "prompts" / "proofreading_guide.md", work / "docs" / "proofreading_guide.md")
+    shutil.copy(cfg.prompt("proofreading_guide.md"), work / "docs" / "proofreading_guide.md")
     shutil.copy(ROOT / "services" / "world" / "API.md", work / "API.md")
     shutil.copy(ROOT / "services" / "world" / "client.py", work / "world_client.py")
     (work / "tasks").mkdir()
@@ -139,7 +158,7 @@ def run_meta_session(cfg: Config, round_k: int, out_name: str, prompt: str, star
     from outer.score import CachedLookup
     from services.world.server import FlyWireBackend
 
-    out_dir = cfg.root / "harnesses" / out_name
+    out_dir = cfg.harnesses_dir / out_name
     if out_dir.exists():
         raise SystemExit(f"{out_dir} already exists; harness versions are never overwritten")
     check_services(cfg)
@@ -154,13 +173,15 @@ def run_meta_session(cfg: Config, round_k: int, out_name: str, prompt: str, star
     out.mkdir(parents=True)
     secret = token_secret(cfg)
     model = cfg["models"]["meta_agent"]
-    conf = {"llm_token": run_token(secret, f"meta/{session}", float(cfg["budget_usd"]["meta_session"]), [model],
+    conf = {"llm_token": run_token(secret, f"{cfg.owner_prefix}meta/{session}", float(cfg["budget_usd"]["meta_session"]), [model],
                                    str(sdir.relative_to(cfg.root))),
             "model": model, "tools": list(cfg["sandbox"]["meta_tools"]), "prompt": prompt,
             "system_append": SYSTEM_APPEND, "max_turns": None, "meta_version": META_VERSION}
     (out / "config.json").write_text(json.dumps(conf))
+    idents = task_identifiers(cfg)
     srv = ProbeServer(ev, probe, session, train, float(cfg["budget_usd"]["meta_probe"]),
-                      cfg.root / "runs" / "probe" / session).start()
+                      cfg.runs_dir / "probe" / session, max_task_runs=cfg["limits"].get("probe_task_runs"),
+                      identifiers=idents).start()
     t0 = time.time()
     print(f"meta-agent session {session}: {sdir} (wall limit {cfg['limits']['meta_wall_s']} s)", flush=True)
     try:
@@ -168,16 +189,23 @@ def run_meta_session(cfg: Config, round_k: int, out_name: str, prompt: str, star
     finally:
         srv.stop()
         (out / "config.json").unlink(missing_ok=True)
-    meta_cost = ledger_summary(cfg.root / "ledger.jsonl", owner_prefix=f"meta/{session}")
-    probe_cost = ledger_summary(cfg.root / "ledger.jsonl", owner_prefix=f"probe/{session}/")
+    meta_cost = ledger_summary(cfg.root / "ledger.jsonl", owner_prefix=f"{cfg.owner_prefix}meta/{session}")
+    probe_cost = ledger_summary(cfg.root / "ledger.jsonl", owner_prefix=f"{cfg.owner_prefix}probe/{session}/")
     result: dict[str, Any] = {"meta_version": META_VERSION, "session": session, "round": round_k, "harness": out_name,
                               "wall_s": round(time.time() - t0, 1), **meta,
                               "meta_usd": meta_cost["usd"], "probe_usd": probe_cost["usd"],
-                              "meta_requests": meta_cost["requests"], "probe_requests": probe_cost["requests"]}
+                              "meta_requests": meta_cost["requests"], "probe_requests": probe_cost["requests"],
+                              "probe_task_runs": srv.task_runs}
     if (out / "error.json").exists():
         result["error"] = json.loads((out / "error.json").read_text()).get("message")
     unchanged = start_harness is not None and tree_digest(work / "harness") == tree_digest(start_harness)
-    if result.get("exit_code") not in (0, None) and unchanged:
+    answers = scan_answers(work / "harness", idents) if (work / "harness").exists() else []
+    if answers:
+        # never copied to harnesses/: it is not evaluated and later rounds do not see it (it stays in work/)
+        result["ok"] = False
+        result["answer_scan"] = answers
+        result["why"] = "the harness reads the task id or names specific train tasks: " + describe_answer_hits(answers)
+    elif result.get("exit_code") not in (0, None) and unchanged:
         # the session crashed before changing anything: evaluating a copy of the start harness wastes a round
         result["ok"] = False
         result["why"] = f"the meta-agent session failed and left the harness unchanged: {result.get('error')}"
@@ -214,14 +242,13 @@ def main(argv: list[str] | None = None) -> None:
     from outer.sandbox import install_stop_handlers
     install_stop_handlers()  # Ctrl-C / kill also stops the containers
     worst = worst_case_usd(cfg)
+    print(f"run {cfg.run_name}: harnesses in {cfg.harnesses_dir}, runs in {cfg.runs_dir}")
     print(f"round 0: the meta-agent ({cfg['models']['meta_agent']}) writes harnesses/{args.name}. Worst case "
           f"${worst:.2f} (session ${cfg['budget_usd']['meta_session']:.2f} + probes "
           f"${cfg['budget_usd']['meta_probe']:.2f}); ask_above is ${cfg['budget_usd']['ask_above']:.2f}.")
     if worst > float(cfg["budget_usd"]["ask_above"]) and not args.yes:
         raise SystemExit("not started: rerun with --yes once the user approves this spend")
-    prompt = (ROOT / "outer" / "prompts" / "meta_create.md").read_text()
-    prompt = prompt.split("-->", 1)[-1].strip()
-    print_result(run_meta_session(cfg, 0, args.name, prompt))
+    print_result(run_meta_session(cfg, 0, args.name, create_prompt(cfg)))
 
 
 if __name__ == "__main__":

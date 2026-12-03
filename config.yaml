@@ -1,18 +1,19 @@
 # All settings for the outer harness (PLAN.md Section 10). Paths are relative to this file
 # unless they start with "/" or "~".
-config_version: "3"   # 2: proofread-neuron negatives, per-kind score, test every round; 3: val-or-train keep rule
+config_version: "6"   # 2: proofread-neuron negatives, per-kind score, test every round; 3: val-or-train keep rule; 4: run profiles; 5: limits.probe_task_runs; 6: operations_v4 (glia splits replaced)
 
 data:
-  # operations_v3.csv = the source's operations.csv (kept as data/operations.csv, sha256 00a51c046bee2682)
+  # operations_v4.csv = the source's operations.csv (kept as data/operations.csv, sha256 00a51c046bee2682)
   # with (v2) the 17 splits that did not survive to materialization 783 replaced by the next surviving
   # splits of the source sampler's own draw (build/replace_splits.py), then (v3) the 16 edits on a root
-  # tagged glia / not a neuron / trachea replaced by the next clean ones (build/replace_edits.py);
-  # data/splits.json version 3
-  operations_csv: data/operations_v3.csv
+  # tagged glia / not a neuron / trachea replaced by the next clean ones (build/replace_edits.py), then
+  # (v4) the 16 split tasks the user flagged as glia by eye replaced (build/glia_candidates.py);
+  # data/splits.json version 4
+  operations_csv: data/operations_v4.csv
   source_repo: https://github.com/brychang/flywire-edit-sampling
   source_commit: 05f9f38535748517937f630c4ccbc281cb7fc8eb
   source_path: outputs/operations.csv
-  sha256_prefix: cc5a2dad5e6802f6            # of operations_csv; checked at startup (outer/config.py)
+  sha256_prefix: 4d44f1b3360badb6            # of operations_csv; checked at startup (outer/config.py)
 
 flywire:
   datastack: flywire_fafb_public              # CAVE token: caveclient's default secret file
@@ -52,6 +53,7 @@ limits:
   task_wall_s: 1800
   parallel_tasks: 8                          # tasks evaluated at once (evaluate.py)
   meta_wall_s: 14400                         # wall-time limit for one meta-agent session
+  probe_task_runs: null                      # cap on score_train task runs per meta session (null: none)
 
 budget_usd:                                  # placeholders until Phase 5 measures real costs
   per_task: 2.00
@@ -92,3 +94,21 @@ sandbox:
   image: outer/sandbox.sif
   definition: outer/sandbox.def
   meta_tools: [Read, Write, Edit, Bash, Glob, Grep, TodoWrite]  # no web tools
+
+# The run (outer/config.py). These are the main run's settings; a profile below overrides them when
+# OUTER_RUN=<profile> is set. owner_prefix starts every ledger owner of the run (budget_usd.total of
+# the main run counts the whole ledger). kinds: the task kinds evaluated (null = all four).
+run: {name: main, harnesses_dir: harnesses, runs_dir: runs, feedback_dir: feedback, prompts_dir: outer/prompts,
+      owner_prefix: "", kinds: null}
+
+run_profiles:
+  # Split tasks only (user, 2026-11-29): can a harness find where to cut? No negatives, a fresh h000,
+  # the same keep rule, its own $500 counted from its own ledger lines.
+  #   OUTER_RUN=split_only .venv/bin/python -m outer.loop --yes
+  split_only:
+    run: {harnesses_dir: harnesses_split, runs_dir: runs_split, feedback_dir: feedback_split,
+          prompts_dir: outer/prompts/split_only, owner_prefix: "split_only/", kinds: [split]}
+    budget_usd: {total: 500}
+    # 250 = 5 passes over the 50 train tasks; with the answer scan (outer/evaluate.py), after the first
+    # session found every train cut through ~860 free probes (user, 2026-11-29)
+    limits: {probe_task_runs: 250}

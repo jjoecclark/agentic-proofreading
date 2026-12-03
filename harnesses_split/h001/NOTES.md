@@ -1,0 +1,135 @@
+# FlyWire split harness — notes (h001 = v7, round 1; started from h000/v6)
+
+## Round 1 (v7): what changed and why
+I started from h000 (the only earlier harness and the current best). Its own measurements said the
+bottleneck is localization along the F->M path, so I kept its pipeline and changed:
+1. **Depth-coloured projections** (`render.projection(depth=True)`): mesh points are coloured by the
+   coordinate perpendicular to the view (turbo colour bar). Path, labels and markers are now black,
+   magenta and brown so they stand out. Prompts explain the colouring: neurites that cross in
+   projection with different colours do not touch. Applied to step 1, step 2 and step 3.
+2. **Source/sink offset 1.2 -> 2.0 um** along the path (`pathmode.OFFSET_NM`). The side check needs
+   the true cut between the two points, and with +-1.2 um only very precise picks could pass. +-2 um
+   matches the 2 um hit radius on the midpoint.
+3. **Step 2 = median of 3 parallel samples** (`N_STEP2`; same images, rendered once and shared, which
+   also keeps the prompt cache warm), then step 3 as before.
+4. **Step-1 consensus fix:** h000 took the medoid of the merge estimates X even when that sample's X
+   lay far from its own F->M path (one seen 112 um off, so step 2 zoomed in at F). Samples whose X is
+   >8 um off their own path are now dropped from the medoid when possible.
+5. Prompt: two somata fused side by side (a two-lobed blob with two neurites) -> cut between the lobes
+   (this is what t_724e8afd's true cut looked like).
+
+Cost about $0.15 per task, wall time 30-55 s.
+
+### Measured (score_train, all 50 train tasks)
+| harness | hits | too_far | sides_not_separated |
+|---|---|---|---|
+| h000 (official feedback) | 1 | 1 | 48 |
+| v7 without item 5, run 1 | 1 (t_93c3dd16) | 6 | 43 |
+| v7 final, run 2 | 2 (t_93c3dd16, t_0d3d50b8) | 2 | 46 |
+
+`too_far` means the two points DID straddle the true cut but their midpoint was >2 um from the
+proofreader's mean point. Across both v7 runs the cut was bracketed 11 times in 100 task runs
+(3 hits + 8 too_far), against 2 in 50 for h000. Run-to-run variance is large (6 vs 2 too_far on the
+same code apart from one prompt line). I count it as a modest real gain, not a sure one.
+
+### Ideas tested this round and dropped (measured, not in the harness)
+- **Mesh "seam" detector.** Some segments' meshes split into a few large connected components (after
+  merging duplicate vertices) that the L2 graph still joins across a chunk boundary, with ~100 nm
+  gaps. The hypothesis was "two cells touching across a chunk boundary". Cutting at the bridging seam
+  scored **0/18** on the tasks that have one (all `sides_not_separated`), so these are meshing
+  artifacts, not the merges. Do not retry.
+- Soma detection by voxelizing the surface at 300 nm + 2D hole filling along all three axes + EDT
+  (r >= 1.8 um). It still missed obvious somata (t_724e8afd, t_d488c805, t_a68669f5) and flagged thick
+  trunks and glia. Not used.
+- Looking at the EM (16 nm) at bracketed `too_far` cuts (by eye), the merge was not obvious in
+  single slices. An EM step would need careful views and a measurement I could not afford this round.
+
+### What remains (for next rounds)
+- Too_far cases show the proofreader's mean point can sit a few um from the cut; nothing to do there
+  except localize better.
+- Step 1 (which part is foreign) is right about 60% of the time (h000 measurement); localization
+  along the path within +-2 um only about 20% of those. Both need new evidence (EM views at path
+  junctions, better soma detection), not prompt tweaks.
+- Probe budget this round: ~$15.8 of $20, ~120 of 250 runs used.
+
+---
+
+# Earlier notes (v6, first session)
+
+## Task recap
+One segment per task at time T; it holds a false merge, and a human split it right after T. Return
+sources and sinks. Hit = all points on the segment, sources/sinks on opposite sides of the true cut,
+**and** the midpoint of the closest source–sink pair within 2 µm of the mean of the human's points.
+The miss reasons `sides_not_separated` and `too_far` come back per task, and the side check runs first.
+
+## Current design (v6), `harness.py` + `pathmode.py`
+1. `world.mesh(root)` → `geometry.build_skeleton`: voxelize mesh vertices and face centroids at
+   400–900 nm (resolution adapts so the volume stays ≤ 24 M voxels), close, fill holes, EDT, then
+   `skimage.skeletonize` → voxel graph (26-connectivity, edge weights in nm). Takes 1–7 s.
+2. Step 1 (3 parallel Claude calls, effort medium): three gridded projections (top x-y, front x-z,
+   side z-y; matplotlib scatter of mesh vertices; grid labelled in µm; thick-EDT spots marked as
+   possible somata). Claude returns `foreign_point`, `main_point` and `merge_point` in µm. Consensus is
+   the sample whose merge point is the medoid of the three.
+3. Shortest skeleton path F→M (the cut must lie on it if F and M are right).
+4. Step 2: zoom ±15 µm around the path point nearest the merge estimate, with numbered labels every
+   2 µm along the path, plus a whole-segment view with the path. Claude picks a label.
+5. Step 3: zoom ±5 µm, labels every 0.75 µm. Claude refines the label.
+6. Source = path point 1.2 µm toward F and sink = 1.2 µm toward M, each snapped (`place.snap`) to the
+   nearest segment voxel in a 16 nm segmentation cutout (it prefers voxels ≥2 px from the boundary).
+7. Fallbacks: if path mode fails, cut the largest-third-branch junction of the junction tree; if
+   that fails too, `_emergency` puts two snapped points on adjacent L2 nodes. Every exception is
+   caught, so the output is always a well-formed split.
+
+Cost is about $0.11 per task (5 Claude calls; the system prompt of about 1.1k tokens is cached and
+shared across tasks). Wall time is 25–50 s.
+
+## Measured results (score_train)
+| version | what | set A (25) | set B (25) |
+|---|---|---|---|
+| v1 | rank big junctions (3rd-largest branch cable); Claude picks junction + foreign branch from coloured branch views | 0 | – |
+| v2 | step 1 F/M/X + one ±15 µm label pick (2.5 µm labels) | 1 | – |
+| v3 | v2 + snap cut to blank-EM-section crossing at a junction | 0 (and slow: up to 700 s) | – |
+| v4 | v2 step 1 + multicut-preview images of junction candidates on the path | 0 | – |
+| v5 | v4 + if an X-shaped junction lies on the path, cut it (sources on one straight pair, sinks on the other) | 0 | – |
+| **v6** | 3× step 1 consensus + ±15 µm pick + ±5 µm refinement | **1** | **2** |
+
+v6 overall: **3/50 = 6%** on train. The hits were t_93c3dd16, t_67920d82 and t_724e8afd.
+
+Diagnostics. These are variants of my own harness, used only as aggregate measurements:
+- Source at Claude's F and sink at M (far apart) → `too_far` on 15/25. So step 1 brackets the true cut
+  in about 60% of tasks: Claude usually identifies the two parts correctly.
+- Source/sink at ±8 µm along the path around the step-2 label → true cut inside that window on only
+  5/25. **The bottleneck is localization along the F→M path** (paths are 50–400 µm long), not
+  identifying the parts.
+- Because source and sink sit only 2.4 µm apart, `sides_not_separated` mostly means "wrong place on the
+  path", not "wrong parts".
+
+## Things learned about the data / API
+- `world.em` at resolutions coarser than 16 nm (32, 64, 128 nm) fails with a server
+  `OutOfBoundsError` (HTTP 500). Use 16 nm or 8 nm.
+- Missing (blank) EM sections are whole-section defects (blank over ≥40 µm), recurring every ~12 µm
+  in z in the regions I checked. Neurites crossing them are common, so "junction at a blank section"
+  is not a selective merge cue (v3 measured 0/25).
+- The mesh hole-fill does not fill soma interiors reliably (EDT max stays ~1.5–2.5 µm even on clear
+  somata), so `find_somas` is weak. Small somata (r ≈ 1.5–3 µm) are missed.
+- `approximate=True` L2 nodes are leaf scraps at chunk boundaries; they carry no recency signal.
+- X-like junctions (≥4 arms, two anti-parallel pairs) are rare (0–3 per neuron). One coincided with a
+  true merge (t_93c3dd16), but cutting "pair vs pair" there was wrong, while cutting along the path
+  was right.
+- Several "obvious" foreign parts (for example a neurite entering a glia-like mass, t_0d20a0df) were
+  not where the proofreader cut.
+- Supervoxel-interface darkness (EM intensity along boundaries between supervoxels of the segment) is
+  noisy: there are many interfaces inside every neurite. Not used.
+
+## Ideas for next revisions
+- Localization along the path is where the gain is. Options:
+  - an EM check at the 2–4 junctions nearest the step-2 choice: render 16 nm EM slices with the
+    segment mask and ask whether the mask spans two cells;
+  - a mesh view coloured by depth, so crossings are not confused in projection;
+  - more step-2 samples with a vote.
+- Better soma detection (2D per-slice fill of segmentation cutouts at thick L2 nodes) would help the
+  multi-soma tasks (t_3e4ba717, t_4bac8d5d, t_b8300b29 have two somata).
+- Unused modules kept for reference: `defects.py` (blank/decorrelated section scanner), `xmode.py`
+  (X-junction detector, `harness.x_points`), and the junction-tree candidate code in `geometry.py`
+  (used only in the fallback).
+- Probe budget used: 225 of 250 runs, about $13 of $20.

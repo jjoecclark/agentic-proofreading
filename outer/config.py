@@ -1,4 +1,11 @@
-"""Load config.yaml, resolve paths, and check the pinned operations CSV (PLAN.md Sections 3.1, 10)."""
+"""Load config.yaml, resolve paths, and check the pinned operations CSV (PLAN.md Sections 3.1, 10).
+
+Run profiles (user, 2026-11-29): ``OUTER_RUN=<name>`` (or ``load_config(run=...)``) merges
+``run_profiles.<name>`` from config.yaml over the rest. A profile's ``run`` block gives the run its own
+harness, run and feedback folders, its own prompts folder, a ledger owner prefix (so per-session caps
+and ``budget_usd.total`` count only that run's spend), and the task kinds it evaluates. Without a
+profile the run is ``main`` with the original folders and every task kind.
+"""
 
 from __future__ import annotations
 
@@ -12,6 +19,10 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT / "config.yaml"
+RUN_ENV = "OUTER_RUN"
+RUN_DEFAULTS: dict[str, Any] = {"name": "main", "harnesses_dir": "harnesses", "runs_dir": "runs",
+                                "feedback_dir": "feedback", "prompts_dir": "outer/prompts", "owner_prefix": "",
+                                "kinds": None}
 
 
 class Config(dict):
@@ -28,16 +39,67 @@ class Config(dict):
     def path(self, dotted: str) -> Path:
         return resolve_path(self.get_key(dotted), self.root)
 
+    @property
+    def run(self) -> dict[str, Any]:
+        return {**RUN_DEFAULTS, **(self.get("run") or {})}
+
+    @property
+    def run_name(self) -> str:
+        return str(self.run["name"])
+
+    @property
+    def harnesses_dir(self) -> Path:
+        return resolve_path(self.run["harnesses_dir"], self.root)
+
+    @property
+    def runs_dir(self) -> Path:
+        return resolve_path(self.run["runs_dir"], self.root)
+
+    @property
+    def feedback_dir(self) -> Path:
+        return resolve_path(self.run["feedback_dir"], self.root)
+
+    @property
+    def owner_prefix(self) -> str:
+        """Prefix of every ledger owner (and proxy group) in this run; "" for the main run."""
+        return str(self.run["owner_prefix"] or "")
+
+    @property
+    def kinds(self) -> list[str] | None:
+        """Task kinds this run evaluates (merge, split, no_merge, no_split); None = all."""
+        k = self.run["kinds"]
+        return list(k) if k else None
+
+    def prompt(self, name: str) -> Path:
+        """outer/prompts/<name>, or the run's own copy when its prompts folder has one (code-relative)."""
+        p = resolve_path(self.run["prompts_dir"], ROOT) / name
+        return p if p.exists() else ROOT / "outer" / "prompts" / name
+
 
 def resolve_path(value: str | os.PathLike, root: Path = ROOT) -> Path:
     p = Path(os.path.expanduser(str(value)))
     return p if p.is_absolute() else (root / p)
 
 
-def load_config(path: Path | None = None, check_data: bool = True) -> Config:
+def _merge(base: dict[str, Any], over: dict[str, Any]) -> dict[str, Any]:
+    out = dict(base)
+    for k, v in over.items():
+        out[k] = _merge(out[k], v) if isinstance(v, dict) and isinstance(out.get(k), dict) else v
+    return out
+
+
+def load_config(path: Path | None = None, check_data: bool = True, run: str | None = None) -> Config:
     path = Path(path) if path else CONFIG_PATH
     with open(path) as f:
-        cfg = Config(yaml.safe_load(f))
+        doc = yaml.safe_load(f)
+    run = run or os.environ.get(RUN_ENV) or None
+    profiles = doc.pop("run_profiles", None) or {}
+    if run and run != "main":
+        if run not in profiles:
+            raise SystemExit(f"{RUN_ENV}={run}: no such run profile in {path} (have: {sorted(profiles)})")
+        doc = _merge(doc, profiles[run])
+        doc.setdefault("run", {})["name"] = run
+    cfg = Config(doc)
     cfg.root = path.resolve().parent
     if check_data:
         check_operations_csv(cfg)

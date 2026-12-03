@@ -134,7 +134,8 @@ def test_snap_oracle_on_real_train_tasks(live):
 
     cfg, backend, secret, tmp = live
     n = int(os.environ.get("FW_LIVE_N", "20"))
-    tids = task_ids(cfg, "train")[:n]
+    # FW_LIVE_TASKS: comma-separated task ids to check instead (e.g. newly replaced tasks; never test ones)
+    tids = [t for t in os.environ.get("FW_LIVE_TASKS", "").split(",") if t] or task_ids(cfg, "train")[:n]
     h = tmp / "harnesses" / "snap_oracle"
     shutil.copytree(ROOT / "tests/harnesses/snap_oracle", h)
     (h / "answers.json").write_text(json.dumps(snap_answers(cfg, tids)))

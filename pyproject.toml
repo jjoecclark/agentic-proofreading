@@ -23,7 +23,7 @@ markers = ["live: needs FlyWire network access (skipped unless --live)"]
 [tool.ruff]
 line-length = 130
 target-version = "py311"
-extend-exclude = ["harnesses"]
+extend-exclude = ["harnesses", "harnesses_split", "runs_split"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]

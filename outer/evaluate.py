@@ -13,7 +13,10 @@ Needs the world service and the llm proxy running (README.md).
 from __future__ import annotations
 
 import argparse
+import datetime
+import functools
 import json
+import re
 import secrets
 import shutil
 import threading
@@ -31,11 +34,29 @@ from services.llm.ledger import read_entries
 from services.llm.ledger import summarize as ledger_summary
 from services.tokens import run_token, world_token
 
-EVAL_VERSION = "2"  # 2: score_train results carry no distance to the true location
+EVAL_VERSION = "4"  # 2: no distance in score_train results; 3: run profiles; 4: answer scan, probe task-run cap
 
 
-def task_ids(cfg: Config, split: str) -> list[str]:
-    return list(json.loads((cfg.root / "tasks" / "index.json").read_text())[split])
+def task_ids(cfg: Config, split: str, all_kinds: bool = False) -> list[str]:
+    """The split's task ids, restricted to the run's task kinds (cfg.kinds) unless all_kinds."""
+    tids = list(json.loads((cfg.root / "tasks" / "index.json").read_text())[split])
+    if all_kinds or not cfg.kinds:
+        return tids
+    neg = set(negative_ids(cfg))
+    return [t for t in tids if task_kind(cfg, t, neg) in cfg.kinds]
+
+
+def task_kind(cfg: Config, task_id: str, negatives: set[str] | None = None) -> str:
+    """merge / split / no_merge / no_split, from the task file (1 or 2 segments) and the index's list of
+    negatives: no truth/ needed (matches truth/ on every task, checked 2026-11-29)."""
+    neg = set(negative_ids(cfg)) if negatives is None else negatives
+    n = _n_segments(str(task_file(cfg, task_id)))
+    return ("no_" if task_id in neg else "") + ("split" if n == 1 else "merge")
+
+
+@functools.cache
+def _n_segments(path: str) -> int:
+    return len(json.loads(Path(path).read_text())["neuroglancer"]["layers"][1]["segments"])
 
 
 def negative_ids(cfg: Config) -> list[str]:
@@ -45,6 +66,70 @@ def negative_ids(cfg: Config) -> list[str]:
 
 def task_file(cfg: Config, task_id: str) -> Path:
     return cfg.root / "tasks" / f"{task_id}.json"
+
+
+# ============================================================================ per-task answer scan
+#
+# The split-only run's first meta session (2026-11-29) put a "probe mode" in its harness that returned
+# chosen points per task_id, then used score_train's hit/miss as an oracle to locate all 50 train cuts
+# for $0. A harness that knows which task it is on can carry per-task answers; nothing that solves the
+# task from the data needs to. So score_train refuses, and the outer harness rejects, any harness that
+# reads the task id or contains an identifier of a train task: its id, its time T, or its segment ids
+# as the meta-agent sees them (user, 2026-11-29).
+
+TASK_ID_READ = re.compile(r"""["']task_id["']""")
+NOTES_READ = re.compile(r"""NOTES\.md["']""")  # NOTES.md may name train tasks (it documents them); code may not read it
+
+
+def task_identifiers(cfg: Config) -> dict[str, str]:
+    """identifier string -> train task id, for every train task (all kinds) the meta-agent can see."""
+    from services.aliases import alias_state
+
+    secret = token_secret(cfg)
+    out: dict[str, str] = {}
+    for t in task_ids(cfg, "train", all_kinds=True):
+        st = alias_state(json.loads(task_file(cfg, t).read_text()), secret)
+        out[t] = t
+        ts = st["timestamp_utc"]
+        out[ts[:19]] = t  # to the second, both separators
+        out[ts[:19].replace("T", " ")] = t
+        out[str(int(datetime.datetime.fromisoformat(ts).timestamp()))] = t
+        for seg in st["neuroglancer"]["layers"][1]["segments"]:
+            out[str(seg)] = t
+    return out
+
+
+def scan_answers(harness_dir: Path, identifiers: dict[str, str], limit: int = 20) -> list[dict[str, Any]]:
+    """Places in a harness folder that read the task id or name a specific train task. Every file is
+    searched (text and binary) except the top-level NOTES.md, which may discuss train tasks; a .py line that
+    reads "task_id" or NOTES.md counts unless it is a comment."""
+    hits: list[dict[str, Any]] = []
+    pat = re.compile("|".join(re.escape(k) for k in sorted(identifiers, key=len, reverse=True)).encode()) \
+        if identifiers else None
+    for p in sorted(Path(harness_dir).rglob("*")):
+        if not p.is_file() or "__pycache__" in p.parts or p.suffix == ".pyc":
+            continue
+        rel = str(p.relative_to(harness_dir))
+        data = p.read_bytes()
+        if p.suffix == ".py":
+            for i, line in enumerate(data.decode(errors="replace").splitlines(), 1):
+                if line.lstrip().startswith("#"):
+                    continue
+                for rx, what in ((TASK_ID_READ, "reads the task id"), (NOTES_READ, "reads NOTES.md")):
+                    if rx.search(line):
+                        hits.append({"file": rel, "line": i, "what": what, "text": line.strip()[:160]})
+        if pat is not None and rel != "NOTES.md":
+            m = pat.search(data)
+            if m:
+                hits.append({"file": rel, "line": data[:m.start()].count(b"\n") + 1,
+                             "what": f"names train task {identifiers[m.group().decode()]}", "text": m.group().decode()})
+        if len(hits) >= limit:
+            break
+    return hits
+
+
+def describe_answer_hits(hits: list[dict[str, Any]]) -> str:
+    return "; ".join(f"{h['file']}:{h['line']} {h['what']}" for h in hits[:5]) + (" ..." if len(hits) > 5 else "")
 
 
 class ServicesDown(BaseException):
@@ -145,14 +230,14 @@ class Evaluator:
                  progress: bool = True) -> dict[str, Any]:
         check_services(self.cfg, self.runner)
         tids = list(tids) if tids else task_ids(self.cfg, split)
-        harness_dir = Path(harness_dir or self.cfg.root / "harnesses" / harness)
-        run_root = Path(run_root or self.cfg.root / "runs" / harness / split)
+        harness_dir = Path(harness_dir or self.cfg.harnesses_dir / harness)
+        run_root = Path(run_root or self.cfg.runs_dir / harness / split)
         parallel = int(parallel or self.cfg["limits"]["parallel_tasks"])
         scores: dict[str, dict[str, Any]] = {}
 
         def one(t: str) -> None:
             try:
-                s = self.run_task(harness_dir, t, run_root / t, f"run/{harness}/{split}")
+                s = self.run_task(harness_dir, t, run_root / t, f"{self.cfg.owner_prefix}run/{harness}/{split}")
             except Exception as e:  # noqa: BLE001  (an outer-harness failure, not the harness's)
                 traceback.print_exc()
                 s = {"task_id": t, "hit": False, "miss_reason": f"evaluator_error: {type(e).__name__}: {e}",
@@ -180,7 +265,7 @@ def _fmt(d: Any) -> str:
 def load_scores(cfg: Config, harness: str, split: str) -> dict[str, dict[str, Any]]:
     out = {}
     for t in task_ids(cfg, split):
-        s = read_json(cfg.root / "runs" / harness / split / t / "score.json")
+        s = read_json(cfg.runs_dir / harness / split / t / "score.json")
         if s is not None:
             out[t] = s
     return out
@@ -216,7 +301,8 @@ def wait(rid, timeout):
                 print(f"{t['task_id']:12} {t.get('kind') or t.get('operation_type','?'):8} {'HIT' if t['hit'] else 'miss':5} "
                       f"{(t.get('miss_reason') or ''):24} {t.get('usd',0):7.3f} {(t.get('wall_s') or 0):7.0f}")
             print(f"details: {os.path.join(PROBE, 'results', rid)}/<task_id>/")
-            print(f"probe budget left: ${r.get('probe_budget_left_usd', float('nan')):.2f}")
+            print(f"probe budget left: ${r.get('probe_budget_left_usd', float('nan')):.2f}"
+                  + (f"; task runs left: {r['probe_task_runs_left']}" if r.get("probe_task_runs_left") is not None else ""))
             return 0
         time.sleep(3)
     print(f"still running; run: score_train --wait {rid}")
@@ -252,12 +338,18 @@ class ProbeServer:
     each snapshot on the requested train tasks (fresh sandboxes, the session's probe budget)."""
 
     def __init__(self, ev: Evaluator, probe_dir: Path, session: str, allowed_tasks: list[str],
-                 probe_budget_usd: float, run_root: Path):
+                 probe_budget_usd: float, run_root: Path, max_task_runs: int | None = None,
+                 identifiers: dict[str, str] | None = None):
         self.ev, self.probe_dir, self.session = ev, Path(probe_dir), session
         self.allowed = set(allowed_tasks)
         self.budget = float(probe_budget_usd)
-        self.group = f"probe/{session}"
+        self.prefix = f"{ev.cfg.owner_prefix}probe/{session}"
+        self.group = self.prefix
         self.run_root = Path(run_root)
+        self.max_task_runs = None if max_task_runs is None else int(max_task_runs)
+        self.task_runs = 0  # accepted so far (a refused request costs none)
+        self.identifiers = identifiers  # None: no answer scan (tests that probe an oracle harness)
+        self._count_lock = threading.Lock()
         self._stop = threading.Event()
         self._thread = threading.Thread(target=self._loop, daemon=True)
         (self.probe_dir / "requests").mkdir(parents=True, exist_ok=True)
@@ -272,7 +364,7 @@ class ProbeServer:
         self._thread.join(timeout=5)
 
     def spent(self) -> float:
-        return ledger_summary(self.ev.ledger_path, owner_prefix=f"probe/{self.session}/")["usd"]
+        return ledger_summary(self.ev.ledger_path, owner_prefix=f"{self.prefix}/")["usd"]
 
     def _loop(self) -> None:
         busy: set[str] = set()
@@ -302,12 +394,22 @@ class ProbeServer:
             harness_dir = req_dir / "harness"
             if not (harness_dir / "harness.py").exists():
                 raise ValueError("no harness.py in /work/harness")
+            hits = scan_answers(harness_dir, self.identifiers) if self.identifiers is not None else []
+            if hits:
+                raise ValueError("refused: the harness reads the task id or names specific train tasks ("
+                                 + describe_answer_hits(hits) + "). score_train runs only harnesses that solve "
+                                 "each task from its data; keep per-task notes outside /work/harness (TASK.md)")
+            with self._count_lock:
+                if self.max_task_runs is not None and self.task_runs + len(tids) > self.max_task_runs:
+                    raise ValueError(f"probe task-run cap: {self.task_runs} of {self.max_task_runs} task runs used "
+                                     f"this session; {len(tids)} requested")
+                self.task_runs += len(tids)
             scores = []
             par = int(self.ev.cfg["limits"]["parallel_tasks"])
 
             def one(t: str) -> dict[str, Any]:
                 rd = self.run_root / rid / t
-                s = self.ev.run_task(harness_dir, t, rd, f"probe/{self.session}/{rid}", group=self.group,
+                s = self.ev.run_task(harness_dir, t, rd, f"{self.prefix}/{rid}", group=self.group,
                                      group_cap_usd=self.budget)
                 dst = out_dir / t
                 dst.mkdir(parents=True, exist_ok=True)
@@ -325,6 +427,8 @@ class ProbeServer:
         except Exception as e:  # noqa: BLE001
             result["error"] = f"{type(e).__name__}: {e}"
         result["probe_budget_left_usd"] = max(0.0, self.budget - self.spent())
+        if self.max_task_runs is not None:
+            result["probe_task_runs_left"] = self.max_task_runs - self.task_runs
         tmp = out_dir / "result.json.tmp"
         tmp.write_text(json.dumps(result, indent=1))
         tmp.rename(out_dir / "result.json")

@@ -10,6 +10,8 @@ With loop.evaluate_test_every_round (the user's approval, 2026-11-20), each eval
 run on test, for the record only: test results never decide anything and never reach the meta-agent
 (outer/feedback.py takes only train and aggregate val). Stop after loop.max_rounds, after
 loop.plateau_rounds rounds in a row with nothing kept, or when budget_usd.total would be exceeded. State: runs/loop_state.json.
+With OUTER_RUN=<profile> (config.yaml run_profiles), the profile's folders, task kinds, prompts and budget
+(counted over the ledger lines of its owner prefix) instead; e.g. OUTER_RUN=split_only.
 
     .venv/bin/python -m outer.loop --yes             # run rounds within budget_usd.total
     .venv/bin/python -m outer.loop --final --yes     # at the end: best and h000 on test (reuses
@@ -26,24 +28,24 @@ import json
 import sys
 from typing import Any
 
-from outer.config import ROOT, Config, load_config
+from outer.config import Config, load_config
 from outer.evaluate import Evaluator, load_scores, task_ids
 from outer.feedback import short
 from outer.score import paired_gain
 from services.llm.ledger import summarize as ledger_summary
 
-LOOP_VERSION = "3"  # 2: per-kind score keep rule; test every round; 3: val-or-train keep rule
+LOOP_VERSION = "6"  # 2: per-kind rule, test each round; 3: val-or-train rule; 4: profiles; 5: create if no best; 6: rescan
 
 
 def state_path(cfg: Config):
-    return cfg.root / "runs" / "loop_state.json"
+    return cfg.runs_dir / "loop_state.json"
 
 
 def load_state(cfg: Config) -> dict[str, Any]:
     p = state_path(cfg)
     if p.exists():
         return json.loads(p.read_text())
-    return {"loop_version": LOOP_VERSION, "rounds": [], "best": None, "final": None}
+    return {"loop_version": LOOP_VERSION, "run": cfg.run_name, "rounds": [], "best": None, "final": None}
 
 
 def save_state(cfg: Config, st: dict[str, Any]) -> None:
@@ -55,7 +57,8 @@ def save_state(cfg: Config, st: dict[str, Any]) -> None:
 
 
 def ledger_total(cfg: Config) -> float:
-    return ledger_summary(cfg.root / "ledger.jsonl")["usd"]
+    """This run's spend: ledger lines whose owner starts with the run's prefix (all lines for main)."""
+    return ledger_summary(cfg.root / "ledger.jsonl", owner_prefix=cfg.owner_prefix or None)["usd"]
 
 
 def per_task_estimate(cfg: Config, st: dict[str, Any]) -> float:
@@ -82,7 +85,7 @@ def round_estimate(cfg: Config, st: dict[str, Any], session: dict[str, Any] | No
     if session is None:
         return (float(cfg["budget_usd"]["meta_session"]) + float(cfg["budget_usd"]["meta_probe"])
                 + n_eval * per_task_estimate(cfg, st))
-    measured = last_probe_per_task_usd(cfg.root / "runs" / "meta" / session["session"])
+    measured = last_probe_per_task_usd(cfg.runs_dir / "meta" / session["session"])
     if measured is None:
         return n_eval * per_task_estimate(cfg, st)
     return n_eval * min(float(cfg["budget_usd"]["per_task"]), 1.5 * measured)
@@ -93,9 +96,9 @@ def finished_session(cfg: Config, k: int) -> dict[str, Any] | None:
     round was not recorded: round 0 run by `outer.create`, or a loop stopped during evaluation. The loop
     then evaluates that harness instead of running the session again (harnesses are never overwritten)."""
     name = f"h{k:03d}"
-    if not (cfg.root / "harnesses" / name / "harness.py").exists():
+    if not (cfg.harnesses_dir / name / "harness.py").exists():
         return None
-    for p in sorted((cfg.root / "runs" / "meta").glob(f"round_{k:03d}*/session.json")):
+    for p in sorted((cfg.runs_dir / "meta").glob(f"round_{k:03d}*/session.json")):
         r = json.loads(p.read_text())
         if r.get("ok") and r.get("harness") == name:
             return r
@@ -140,14 +143,19 @@ def decide(cfg: Config, st: dict[str, Any], name: str) -> tuple[bool, str, dict[
 
 def run_rounds(cfg: Config, yes: bool, allow_scan_hits: bool, ev: Evaluator | None = None,
                session_kw: dict[str, Any] | None = None) -> dict[str, Any]:
-    from outer.create import print_result, run_meta_session
+    from outer.create import create_prompt, print_result, run_meta_session
     from outer.report import write_report
     from outer.revise import revise
+    from outer.sandbox import scan_harness
 
     total = cfg["budget_usd"].get("total")
     if total is None:
         raise SystemExit("budget_usd.total is not set. The user sets it before Phase 6 (config.yaml).")
     st = load_state(cfg)
+    if st.get("run", "main") != cfg.run_name:
+        raise SystemExit(f"{state_path(cfg)} belongs to run {st.get('run', 'main')}, not {cfg.run_name}")
+    print(f"run {cfg.run_name}: harnesses in {cfg.harnesses_dir}, runs in {cfg.runs_dir}, task kinds "
+          f"{cfg.kinds or 'all'}, budget ${float(total):.2f} (spent ${ledger_total(cfg):.2f})", flush=True)
     lc = cfg["loop"]
     ev = ev or make_evaluator(cfg)
     session_kw = dict(session_kw or {}, ev=ev)
@@ -169,12 +177,11 @@ def run_rounds(cfg: Config, yes: bool, allow_scan_hits: bool, ev: Evaluator | No
                 f"round {k} may cost up to ${est:.2f} (spent so far ${spent:.2f} of ${total:.2f}). Run it?", yes):
             break
         name = f"h{k:03d}"
-        if adopted:
-            res = adopted
+        if adopted:  # scanned again: the scan may have been fixed since the session (a false hit stopped the loop)
+            res = {**adopted, "scan": scan_harness(cfg.harnesses_dir / name)}
             print(f"round {k}: harnesses/{name} from session {res['session']} already exists; evaluating it")
-        elif k == 0:
-            prompt = (ROOT / "outer/prompts/meta_create.md").read_text().split("-->", 1)[-1].strip()
-            res = run_meta_session(cfg, 0, name, prompt, **session_kw)
+        elif k == 0 or st["best"] is None:  # round 0, or every round so far failed to produce a harness
+            res = run_meta_session(cfg, k, name, create_prompt(cfg), **session_kw)
         else:
             res = revise(cfg, k, st, **session_kw)
         print_result(res)

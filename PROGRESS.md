@@ -260,6 +260,103 @@ Tests: `.venv/bin/python -m pytest -q` → 72 passed, 5 skipped (live); `--live`
   `meta_revise.md` version 5 says the meta-agent may start from any of them (it must say which in
   NOTES.md); the revision is still compared against the current best. Restarted from best = h009.
 
+## Split-only run (2026-11-29, user request)
+
+- The main run stopped after round 14 ($502 of $500; best h013: val 69.8%, val split 1/25, train split
+  6/50). To test whether a harness can find *where* to split, a separate run on split tasks only
+  (user: remove all no_split tasks; a fresh h000; same keep rule; $500).
+- Run profiles (config_version 4): `OUTER_RUN=split_only` merges `run_profiles.split_only` over
+  config.yaml. The `run` block sets the harness/run/feedback folders, a prompts folder, a ledger owner
+  prefix (`split_only/`: every meta, probe and eval owner and proxy group; per-session caps and
+  `budget_usd.total` count only this run's lines), and `kinds: [split]`.
+- `task_ids()` filters by kind from the task file (1 or 2 segments) and the index's negative list
+  (no truth/; matches truth/ on all 1000 tasks). The feedback leak check still covers val/test of all
+  kinds. 50 train / 25 val / 25 test split tasks; score = split hit rate.
+- Prompts `outer/prompts/split_only/{TASK.md, meta_create.md, meta_revise.md}` (prompt_version
+  split-1): every task needs a split, `none` is always a miss; no references to the main run's harnesses.
+  Round 0's prompt is now filled from config (`create.create_prompt`).
+- Versions: config 4, loop 4 (state records `run`; a state from another run is refused), eval 3,
+  meta 4, feedback 4, report 4, dashboard export 2.
+- Split-run monitor: https://claude.ai/artifact/QiZCUuHXFsgyzFxG1jajUC (private), the main monitor's
+  page adapted: outcome cards (hit, too far, sides not separated, off the segment, none, other), outcomes
+  by round, median distance to the true cut, per-task table with distance. `OUTER_RUN=split_only
+  .venv/bin/python -m outer.dashboard_export` writes `runs_split/dashboard/` (results now carry
+  `distance_um`, user-only like the true location); a session cron job uploads changed files every 10
+  min (`runs_split/dashboard/synced.json`). The main run's commit (fa137eb) was pushed before these changes.
+- Task view (2026-11-30, user request): the split monitor's Examples section draws the chosen task (click a
+  task id) as top (x, y) and side (x, z) projections centred on the true cut: hit radius, sources, sinks, and
+  the scored midpoint (closest source-sink pair, as in outer/score.py). The Neuroglancer link now opens
+  Spelunker (`graphene://middleauth+…/flywire_public`, CAVE sign-in) with the segment's 3D mesh (no EM slices
+  in 3D), and true cut, hit radius, sources, sinks and the closest pair as separate annotation layers. Dashboard
+  export 3 keeps sources and sinks apart and adds `radius_um`.
+
+## Split-only round 0 aborted: probe oracle; answer scan and probe cap (2026-11-29, user request)
+
+- First launch (services and loop in tmux `fw_services`; logs in runs_split/). After ~40 min the
+  session's harness had a "DEV-ONLY probe mode" returning chosen points per `task_id`
+  (`_probe_queries.json`); ~860 $0 score_train task runs used hit/miss as an oracle and located every
+  train cut (`dev/train_labels.json`, 42/50 "hits"). Val/test were never exposed, but train scores
+  (and the train arm of the keep rule) could be bought with memorized answers.
+- User: stop, fix, restart round 0. Loop stopped (Ctrl-C; no containers left). The aborted session
+  stays in runs_split/meta/round_000 ($2.38, counted in the run's budget); the restart is round_000_a1.
+- Fixes (eval_version 4, meta_version 5, loop_version 5, config_version 5):
+  - `evaluate.scan_answers`: a harness may not read `task_id`, may not read NOTES.md, and no file in it
+    (text or binary; NOTES.md exempt) may contain a train task's id, time T (to the second, or unix
+    seconds) or aliased segment id (`task_identifiers`). score_train refuses such a snapshot; a session
+    whose final harness fails it is not ok (not copied to harnesses/, not evaluated).
+  - `limits.probe_task_runs`: score_train task runs per session (split_only: 250 = 5 passes over 50
+    train tasks; main: none).
+  - The loop runs a create session again while there is no best harness (round 0 can now fail).
+  - split TASK.md split-2 ("Rules": no task ids or per-task data in the harness; dev data in
+    /work/dev/), meta prompts split-2 point to it. Test harness `trivial` no longer reads task_id.
+  - Keep rule unchanged (user asked for the same rule); with the scan, train gains can no longer come
+    from stored answers.
+- The main run's h000-h014 would all fail the scan (they ship data/train_labels.txt, per-task data files);
+  not used by the split run.
+
+## Split-only run: reboot, then a scan false positive (2026-11-30)
+
+- della-vis1 rebooted ~21:02 on 11-29, killing tmux (services, loop) during round_000_a1 ($0.97);
+  restarted, round 0 ran as round_000_a2. Rounds 0-1: h000 val 0% / test 4%; h001 kept, val 4% / test 4%.
+- Round 2's h002 (written ~00:00) hit the network scan on `if nc > 1:` (a variable); the loop waited at
+  its "Evaluate it anyway?" prompt in tmux for ~9 h. User: fix the scan and evaluate. The "network
+  command" pattern now needs the name followed by arguments, not an operator, bracket or keyword
+  (`outer/sandbox.py`); the loop rescans an adopted harness (loop_version 6). Relaunched; h002
+  evaluated. Ruff excludes harnesses_split/ and runs_split/ like harnesses/.
+- A real scan hit still stops the loop at that prompt until someone answers.
+
+## Glia in split tasks: 32 candidate replacements (2026-11-30, user request)
+
+- The user flagged 16 split tasks as glia by eye (renders in runs_split/glia_review/; list in
+  data/glia_flagged.json: train 4, val 8, test 4). The tag filter of build/replace_edits.py had missed them.
+- `build/glia_candidates.py --check`: a screen "both sides of the cut end, at 783, in roots classified
+  in hierarchical_neuron_annotations" passes 2 of the 16 flagged and 58 of the 84 others.
+- Draw (source sampler, seed 42, past every operation used or replaced): the next 32 eligible splits that
+  survived to 783, are not tagged non-neurons, pass the screen and build clean truth (24,128 ids drawn;
+  rejected: screen 18, not survived 4, tagged 4). data/glia_candidates.json, truth/<op>.json.
+  2 per flagged task, dealt in draw order: train 8, val 16, test 8.
+- `--add-tasks`: task files in tasks/candidates/ (+ index.json there), ids in
+  truth/glia_candidate_map.json. Not in tasks/index.json, data/splits.json or the CSV, so nothing evaluates
+  them, and build/build_states.py does not delete them. Next: renders for review; the user deletes the
+  ones that still show glia; the chosen ones replace the flagged tasks (splits.json, CSV v4, task_map
+  entries moved from the candidate map, build_states). The screen favours cuts between two classified
+  neurons (69% of current splits pass it), a mild shift in the task mix.
+
+- Review: the user rejected 5 candidates as glia (val t_81a891ae, t_529b404c, t_1553e3d0, t_7252de27;
+  train t_44426c7e; `user_rejected` in data/glia_candidates.json). Swap one for one in draw order (user):
+  `--swap` wrote data/operations_v4.csv (sha256 4d44f1b3360badb6) and data/splits.json version 4; the
+  chosen keep their candidate task ids (moved into truth/task_map.json); config_version 6 points at v4;
+  build_states rebuilt 1000 task files, 0 problems. Flagged -> new: train t_0d20a0df->t_92193f52,
+  t_9d3d9f71->t_72c7272c, t_e881d563->t_aee08fa7, t_6e7e8d43->t_fdae60b2; val t_1bd9f5dc->t_b6cd5fd6,
+  t_49951597->t_c817cbba, t_d79e4b29->t_fd370f71, t_1c76cb53->t_9257d036, t_fdb64bdd->t_6bf01949,
+  t_34197b9c->t_30866f0b, t_7df32265->t_588e07e6, t_c3fa6bb0->t_cdf26223; test t_a24f00b7->t_2a8547b3,
+  t_66d69b58->t_78bc442d, t_8cea31bd->t_fff0b2e4, t_062130fe->t_d610b317.
+- Checks: test_build + test_score 22 passed; snap oracle 12/12 on the new train and val tasks (live;
+  test tasks not run; tests/test_live.py takes FW_LIVE_TASKS). Backup of the previous splits, task map
+  and tasks/ in archive/before_glia_swap_2026-11-30/. The 11 unused candidates stay in
+  tasks/candidates/ and truth/glia_candidate_map.json.
+- Scores recorded before this (both runs) are on the old task set; they are not comparable split-for-split.
+
 ## Files added beyond PLAN.md Section 9 (for the user to confirm)
 
 `PROGRESS.md`; `__init__.py` files; `outer/config.py` (config loading, CSV hash check, token secret);
@@ -271,12 +368,15 @@ meta_revise.md}`; `services/tokens.py`; `services/httpserver.py`; `tasks/index.j
 `services/aliases.py`,
 `outer/prompts/proofreading_guide.md` (negatives, opaque ids, the guide);
 `build/replace_edits.py`, `data/operations_v3.csv`, `truth/negatives/synapse_cache.json`,
-`runs/build_negatives.log`, `runs/replace_edits.log` (2026-11-20); `archive/` (2026-11-22); `outer/dashboard_export.py`, `runs/dashboard/` (2026-11-22).
+`runs/build_negatives.log`, `runs/replace_edits.log` (2026-11-20); `archive/` (2026-11-22); `outer/dashboard_export.py`, `runs/dashboard/` (2026-11-22);
+`harnesses_split/`, `runs_split/`, `feedback_split/`, `outer/prompts/split_only/` (approved 2026-11-29);
+`build/glia_candidates.py`, `data/glia_flagged.json`, `data/glia_candidates.json`, `tasks/candidates/`,
+`truth/glia_candidate_map.json`, `data/operations_v4.csv` (2026-11-30).
 New config keys: `config_version`, `data.source_path`, `data.sha256_prefix`, `flywire.*`,
 explicit cache prices, `limits.parallel_tasks`, `limits.meta_wall_s`, `world.socket`,
 `world.max_cutout_voxels`, `world.max_roots_per_call`, `proxy.socket`, `proxy.upstream`,
 `proxy.api_key_file`, `secrets.*`, `sandbox.*`, `negatives.*`, `loop.accept_min_gain_pp`,
-`loop.evaluate_test_every_round`.
+`loop.evaluate_test_every_round`, `run`, `run_profiles` (2026-11-29).
 
 ## Open items for the user
 

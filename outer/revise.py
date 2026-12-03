@@ -11,7 +11,7 @@ from __future__ import annotations
 import argparse
 from typing import Any
 
-from outer.config import ROOT, Config, load_config
+from outer.config import Config, load_config
 from outer.create import fill, print_result, run_meta_session, worst_case_usd
 from outer.evaluate import task_ids
 from outer.feedback import build_feedback
@@ -22,13 +22,13 @@ def revise(cfg: Config, round_k: int, state: dict[str, Any], **kw: Any) -> dict[
     last = state["rounds"][-1] if state.get("rounds") else None
     rejected = last["harness"] if last and not last.get("kept") and last.get("harness") and last.get("evaluated") else None
     fb = build_feedback(cfg, round_k, best, state, rejected)
-    tmpl = (ROOT / "outer" / "prompts" / "meta_revise.md").read_text().split("-->", 1)[-1].strip()
+    tmpl = cfg.prompt("meta_revise.md").read_text().split("-->", 1)[-1].strip()
     prompt = fill(tmpl, round=round_k, best=best, accept_min_gain_pp=cfg["loop"]["accept_min_gain_pp"],
                          accept_min_train_gain_pp=cfg["loop"]["accept_min_train_gain_pp"],
                          per_task_usd=float(cfg["budget_usd"]["per_task"]),
                          session_hours=float(cfg["limits"]["meta_wall_s"]) / 3600,
                          n_val=len(task_ids(cfg, "val")))
-    return run_meta_session(cfg, round_k, f"h{round_k:03d}", prompt, start_harness=cfg.root / "harnesses" / best,
+    return run_meta_session(cfg, round_k, f"h{round_k:03d}", prompt, start_harness=cfg.harnesses_dir / best,
                             feedback_dir=fb, **kw)
 
 

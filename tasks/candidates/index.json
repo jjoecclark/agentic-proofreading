@@ -1,0 +1,36 @@
+{
+ "glia_candidates_version": "1",
+ "train": [
+  "t_494d5689",
+  "t_51f85f15",
+  "t_72c7272c",
+  "t_92193f52",
+  "t_acd7b6fb",
+  "t_aee08fa7",
+  "t_fdae60b2"
+ ],
+ "val": [
+  "t_289d6e4f",
+  "t_30866f0b",
+  "t_588e07e6",
+  "t_6ba12317",
+  "t_6bf01949",
+  "t_72f7deeb",
+  "t_9257d036",
+  "t_a5701429",
+  "t_b6cd5fd6",
+  "t_c817cbba",
+  "t_cdf26223",
+  "t_fd370f71"
+ ],
+ "test": [
+  "t_2a8547b3",
+  "t_3db24f96",
+  "t_4a64d301",
+  "t_73c3d054",
+  "t_78bc442d",
+  "t_b074c25a",
+  "t_d610b317",
+  "t_fff0b2e4"
+ ]
+}
