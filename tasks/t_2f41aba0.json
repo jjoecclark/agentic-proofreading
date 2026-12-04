@@ -1,0 +1,24 @@
+{
+ "state_version": "1",
+ "task_id": "t_2f41aba0",
+ "timestamp_utc": "2020-09-29T17:26:25.990000+00:00",
+ "neuroglancer": {
+  "layers": [
+   {
+    "type": "image",
+    "name": "em",
+    "source": "precomputed://https://bossdb-open-data.s3.amazonaws.com/flywire/fafbv14"
+   },
+   {
+    "type": "segmentation",
+    "name": "segments",
+    "source": "graphene://https://prod.flywire-daf.com/segmentation/1.0/flywire_public",
+    "segments": [
+     "720575940612994077",
+     "720575940618841072"
+    ],
+    "timestamp": "1601400385.990000"
+   }
+  ]
+ }
+}

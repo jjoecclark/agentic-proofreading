@@ -1,0 +1,2031 @@
+{
+ "merge_candidates_version": "1",
+ "flagged": {
+  "t_16bafc7e": "val",
+  "t_28f685a2": "val",
+  "t_b3757d28": "test",
+  "t_dde84f6e": "test"
+ },
+ "add": {
+  "train": 26,
+  "val": 12,
+  "test": 12
+ },
+ "spares": 10,
+ "slot_seed": 42,
+ "screen": "None if the merged supervoxels end, at 783, in one root that is a classified neuron; else why not.\n    (3 of the 4 flagged merges had come apart again by 783; 89 of the other 96 pass.)",
+ "candidates": [
+  {
+   "operation_id": "257817",
+   "role": "replacement",
+   "split": "val",
+   "replaces_task": "t_16bafc7e",
+   "replaces_operation": "38343",
+   "row": {
+    "operation_id": "257817",
+    "operation_type": "merge",
+    "timestamp_utc": "2020-12-15 12:09:32.227000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 131,
+    "before_root_ids": "[\"720575940602378720\", \"720575940612286462\"]",
+    "before_l2_counts": "[131, 721]",
+    "before_total_l2": 852,
+    "after_root_ids": "[\"720575940614186613\"]",
+    "after_l2_counts": "[852]",
+    "after_total_l2": 852,
+    "delta_l2": 0
+   },
+   "root_783": {
+    "roots": [
+     "720575940610002244"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "78283",
+   "role": "replacement",
+   "split": "val",
+   "replaces_task": "t_28f685a2",
+   "replaces_operation": "790278",
+   "row": {
+    "operation_id": "78283",
+    "operation_type": "merge",
+    "timestamp_utc": "2020-03-18 17:58:09.295000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 310,
+    "before_root_ids": "[\"720575940609739929\", \"720575940623922716\"]",
+    "before_l2_counts": "[310, 383]",
+    "before_total_l2": 693,
+    "after_root_ids": "[\"720575940635550783\"]",
+    "after_l2_counts": "[692]",
+    "after_total_l2": 692,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940635550783"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "1196852",
+   "role": "replacement",
+   "split": "test",
+   "replaces_task": "t_b3757d28",
+   "replaces_operation": "632411",
+   "row": {
+    "operation_id": "1196852",
+    "operation_type": "merge",
+    "timestamp_utc": "2022-03-15 11:45:46.222000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 133,
+    "before_root_ids": "[\"720575940618226473\", \"720575940620589439\"]",
+    "before_l2_counts": "[133, 300]",
+    "before_total_l2": 433,
+    "after_root_ids": "[\"720575940627117062\"]",
+    "after_l2_counts": "[432]",
+    "after_total_l2": 432,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940646074391"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "597131",
+   "role": "replacement",
+   "split": "test",
+   "replaces_task": "t_dde84f6e",
+   "replaces_operation": "2759879",
+   "row": {
+    "operation_id": "597131",
+    "operation_type": "merge",
+    "timestamp_utc": "2021-09-19 00:06:01.952000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 133,
+    "before_root_ids": "[\"720575940620352937\", \"720575940630622372\"]",
+    "before_l2_counts": "[1842, 133]",
+    "before_total_l2": 1975,
+    "after_root_ids": "[\"720575940620353193\"]",
+    "after_l2_counts": "[1974]",
+    "after_total_l2": 1974,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940619245016"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "252393",
+   "role": "added",
+   "split": "train",
+   "row": {
+    "operation_id": "252393",
+    "operation_type": "merge",
+    "timestamp_utc": "2020-12-07 21:31:09.792000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 116,
+    "before_root_ids": "[\"720575940607729732\", \"720575940612333760\"]",
+    "before_l2_counts": "[171, 116]",
+    "before_total_l2": 287,
+    "after_root_ids": "[\"720575940632469951\"]",
+    "after_l2_counts": "[286]",
+    "after_total_l2": 286,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940618840280"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "1177578",
+   "role": "added",
+   "split": "train",
+   "row": {
+    "operation_id": "1177578",
+    "operation_type": "merge",
+    "timestamp_utc": "2022-03-11 07:03:24.375000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 105,
+    "before_root_ids": "[\"720575940619176385\", \"720575940637896558\"]",
+    "before_l2_counts": "[708, 105]",
+    "before_total_l2": 813,
+    "after_root_ids": "[\"720575940636953663\"]",
+    "after_l2_counts": "[812]",
+    "after_total_l2": 812,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940621349620"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "2173888",
+   "role": "added",
+   "split": "train",
+   "row": {
+    "operation_id": "2173888",
+    "operation_type": "merge",
+    "timestamp_utc": "2022-10-06 02:55:59.407000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 107,
+    "before_root_ids": "[\"720575940626627855\", \"720575940627617807\"]",
+    "before_l2_counts": "[173, 107]",
+    "before_total_l2": 280,
+    "after_root_ids": "[\"720575940624310024\"]",
+    "after_l2_counts": "[280]",
+    "after_total_l2": 280,
+    "delta_l2": 0
+   },
+   "root_783": {
+    "roots": [
+     "720575940632043535"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "optic"
+    ]
+   }
+  },
+  {
+   "operation_id": "2561624",
+   "role": "added",
+   "split": "train",
+   "row": {
+    "operation_id": "2561624",
+    "operation_type": "merge",
+    "timestamp_utc": "2023-01-03 02:11:01.657000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 103,
+    "before_root_ids": "[\"720575940617902521\", \"720575940623817107\"]",
+    "before_l2_counts": "[103, 407]",
+    "before_total_l2": 510,
+    "after_root_ids": "[\"720575940615896991\"]",
+    "after_l2_counts": "[510]",
+    "after_total_l2": 510,
+    "delta_l2": 0
+   },
+   "root_783": {
+    "roots": [
+     "720575940636599544"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "optic"
+    ]
+   }
+  },
+  {
+   "operation_id": "401942",
+   "role": "added",
+   "split": "train",
+   "row": {
+    "operation_id": "401942",
+    "operation_type": "merge",
+    "timestamp_utc": "2021-04-28 09:53:21.776000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 180,
+    "before_root_ids": "[\"720575940613916870\", \"720575940622135293\"]",
+    "before_l2_counts": "[180, 1936]",
+    "before_total_l2": 2116,
+    "after_root_ids": "[\"720575940642969367\"]",
+    "after_l2_counts": "[2115]",
+    "after_total_l2": 2115,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940618757666"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "2133281",
+   "role": "added",
+   "split": "test",
+   "row": {
+    "operation_id": "2133281",
+    "operation_type": "merge",
+    "timestamp_utc": "2022-09-30 02:47:56.304000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 104,
+    "before_root_ids": "[\"720575940614351484\", \"720575940621146038\"]",
+    "before_l2_counts": "[104, 363]",
+    "before_total_l2": 467,
+    "after_root_ids": "[\"720575940632612947\"]",
+    "after_l2_counts": "[466]",
+    "after_total_l2": 466,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940624313578"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "optic"
+    ]
+   }
+  },
+  {
+   "operation_id": "437522",
+   "role": "added",
+   "split": "val",
+   "row": {
+    "operation_id": "437522",
+    "operation_type": "merge",
+    "timestamp_utc": "2021-05-20 17:08:35.667000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 377,
+    "before_root_ids": "[\"720575940619646591\", \"720575940625256563\"]",
+    "before_l2_counts": "[2550, 377]",
+    "before_total_l2": 2927,
+    "after_root_ids": "[\"720575940645354884\"]",
+    "after_l2_counts": "[2926]",
+    "after_total_l2": 2926,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940610962069"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "834662",
+   "role": "added",
+   "split": "train",
+   "row": {
+    "operation_id": "834662",
+    "operation_type": "merge",
+    "timestamp_utc": "2021-12-12 02:24:58.920000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 193,
+    "before_root_ids": "[\"720575940623156519\", \"720575940637396877\"]",
+    "before_l2_counts": "[367, 193]",
+    "before_total_l2": 560,
+    "after_root_ids": "[\"720575940631405229\"]",
+    "after_l2_counts": "[559]",
+    "after_total_l2": 559,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940644776136"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "optic"
+    ]
+   }
+  },
+  {
+   "operation_id": "47021",
+   "role": "added",
+   "split": "val",
+   "row": {
+    "operation_id": "47021",
+    "operation_type": "merge",
+    "timestamp_utc": "2020-01-20 15:03:17.492000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 103,
+    "before_root_ids": "[\"720575940615189478\", \"720575940617625223\"]",
+    "before_l2_counts": "[103, 420]",
+    "before_total_l2": 523,
+    "after_root_ids": "[\"720575940611717807\"]",
+    "after_l2_counts": "[522]",
+    "after_total_l2": 522,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940623454216"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "974864",
+   "role": "added",
+   "split": "train",
+   "row": {
+    "operation_id": "974864",
+    "operation_type": "merge",
+    "timestamp_utc": "2022-01-25 05:08:48.431000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 241,
+    "before_root_ids": "[\"720575940615408267\", \"720575940619310445\"]",
+    "before_l2_counts": "[294, 241]",
+    "before_total_l2": 535,
+    "after_root_ids": "[\"720575940620381684\"]",
+    "after_l2_counts": "[534]",
+    "after_total_l2": 534,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940617831707"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "991519",
+   "role": "added",
+   "split": "val",
+   "row": {
+    "operation_id": "991519",
+    "operation_type": "merge",
+    "timestamp_utc": "2022-01-28 00:06:06.281000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 157,
+    "before_root_ids": "[\"720575940630729100\", \"720575940633237911\"]",
+    "before_l2_counts": "[157, 412]",
+    "before_total_l2": 569,
+    "after_root_ids": "[\"720575940607096073\"]",
+    "after_l2_counts": "[568]",
+    "after_total_l2": 568,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940628229136"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "optic"
+    ]
+   }
+  },
+  {
+   "operation_id": "1570866",
+   "role": "added",
+   "split": "train",
+   "row": {
+    "operation_id": "1570866",
+    "operation_type": "merge",
+    "timestamp_utc": "2022-06-11 18:49:04.480000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 146,
+    "before_root_ids": "[\"720575940614538719\", \"720575940635866510\"]",
+    "before_l2_counts": "[596, 146]",
+    "before_total_l2": 742,
+    "after_root_ids": "[\"720575940615266354\"]",
+    "after_l2_counts": "[741]",
+    "after_total_l2": 741,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940618172187"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "visual_projection"
+    ]
+   }
+  },
+  {
+   "operation_id": "293539",
+   "role": "added",
+   "split": "train",
+   "row": {
+    "operation_id": "293539",
+    "operation_type": "merge",
+    "timestamp_utc": "2021-01-30 11:17:53.116000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 112,
+    "before_root_ids": "[\"720575940639601115\", \"720575940643320193\"]",
+    "before_l2_counts": "[112, 441]",
+    "before_total_l2": 553,
+    "after_root_ids": "[\"720575940613626892\"]",
+    "after_l2_counts": "[553]",
+    "after_total_l2": 553,
+    "delta_l2": 0
+   },
+   "root_783": {
+    "roots": [
+     "720575940628862330"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "2417689",
+   "role": "added",
+   "split": "train",
+   "row": {
+    "operation_id": "2417689",
+    "operation_type": "merge",
+    "timestamp_utc": "2022-12-01 03:35:06.902000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 111,
+    "before_root_ids": "[\"720575940623633702\", \"720575940627612676\"]",
+    "before_l2_counts": "[111, 2983]",
+    "before_total_l2": 3094,
+    "after_root_ids": "[\"720575940624867820\"]",
+    "after_l2_counts": "[3093]",
+    "after_total_l2": 3093,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940632888633"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "visual_centrifugal"
+    ]
+   }
+  },
+  {
+   "operation_id": "301737",
+   "role": "added",
+   "split": "test",
+   "row": {
+    "operation_id": "301737",
+    "operation_type": "merge",
+    "timestamp_utc": "2021-02-05 12:31:42.002000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 159,
+    "before_root_ids": "[\"720575940614754363\", \"720575940634079351\"]",
+    "before_l2_counts": "[159, 371]",
+    "before_total_l2": 530,
+    "after_root_ids": "[\"720575940632805530\"]",
+    "after_l2_counts": "[529]",
+    "after_total_l2": 529,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940651437814"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "17535",
+   "role": "added",
+   "split": "test",
+   "row": {
+    "operation_id": "17535",
+    "operation_type": "merge",
+    "timestamp_utc": "2019-10-08 16:19:55.924000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 111,
+    "before_root_ids": "[\"720575940615641115\", \"720575940617265867\"]",
+    "before_l2_counts": "[355, 111]",
+    "before_total_l2": 466,
+    "after_root_ids": "[\"720575940621321223\"]",
+    "after_l2_counts": "[466]",
+    "after_total_l2": 466,
+    "delta_l2": 0
+   },
+   "root_783": {
+    "roots": [
+     "720575940646518382"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "1569752",
+   "role": "added",
+   "split": "train",
+   "row": {
+    "operation_id": "1569752",
+    "operation_type": "merge",
+    "timestamp_utc": "2022-06-10 11:39:32.467000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 118,
+    "before_root_ids": "[\"720575940620906785\", \"720575940622395338\"]",
+    "before_l2_counts": "[144, 118]",
+    "before_total_l2": 262,
+    "after_root_ids": "[\"720575940624605517\"]",
+    "after_l2_counts": "[261]",
+    "after_total_l2": 261,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940634612194"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "optic"
+    ]
+   }
+  },
+  {
+   "operation_id": "2789541",
+   "role": "added",
+   "split": "train",
+   "row": {
+    "operation_id": "2789541",
+    "operation_type": "merge",
+    "timestamp_utc": "2023-03-13 00:12:37.501000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 101,
+    "before_root_ids": "[\"720575940626965276\", \"720575940633023263\"]",
+    "before_l2_counts": "[101, 343]",
+    "before_total_l2": 444,
+    "after_root_ids": "[\"720575940621563757\"]",
+    "after_l2_counts": "[443]",
+    "after_total_l2": 443,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940621563757"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "optic"
+    ]
+   }
+  },
+  {
+   "operation_id": "1997757",
+   "role": "added",
+   "split": "val",
+   "row": {
+    "operation_id": "1997757",
+    "operation_type": "merge",
+    "timestamp_utc": "2022-09-07 16:18:51.288000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 100,
+    "before_root_ids": "[\"720575940623168964\", \"720575940623863881\"]",
+    "before_l2_counts": "[100, 157]",
+    "before_total_l2": 257,
+    "after_root_ids": "[\"720575940617085913\"]",
+    "after_l2_counts": "[256]",
+    "after_total_l2": 256,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940633350175"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "904733",
+   "role": "added",
+   "split": "train",
+   "row": {
+    "operation_id": "904733",
+    "operation_type": "merge",
+    "timestamp_utc": "2022-01-04 05:18:45.997000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 161,
+    "before_root_ids": "[\"720575940615016821\", \"720575940622648829\"]",
+    "before_l2_counts": "[161, 233]",
+    "before_total_l2": 394,
+    "after_root_ids": "[\"720575940615610427\"]",
+    "after_l2_counts": "[393]",
+    "after_total_l2": 393,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940616219222"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "1919031",
+   "role": "added",
+   "split": "test",
+   "row": {
+    "operation_id": "1919031",
+    "operation_type": "merge",
+    "timestamp_utc": "2022-08-23 01:12:22.471000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 110,
+    "before_root_ids": "[\"720575940631201578\", \"720575940633041107\"]",
+    "before_l2_counts": "[110, 333]",
+    "before_total_l2": 443,
+    "after_root_ids": "[\"720575940617739805\"]",
+    "after_l2_counts": "[442]",
+    "after_total_l2": 442,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940632402447"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "optic"
+    ]
+   }
+  },
+  {
+   "operation_id": "525280",
+   "role": "added",
+   "split": "train",
+   "row": {
+    "operation_id": "525280",
+    "operation_type": "merge",
+    "timestamp_utc": "2021-08-01 11:33:45.446000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 107,
+    "before_root_ids": "[\"720575940625950792\", \"720575940625951048\"]",
+    "before_l2_counts": "[107, 217]",
+    "before_total_l2": 324,
+    "after_root_ids": "[\"720575940632878015\"]",
+    "after_l2_counts": "[324]",
+    "after_total_l2": 324,
+    "delta_l2": 0
+   },
+   "root_783": {
+    "roots": [
+     "720575940610012565"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "187635",
+   "role": "added",
+   "split": "val",
+   "row": {
+    "operation_id": "187635",
+    "operation_type": "merge",
+    "timestamp_utc": "2020-08-25 11:31:45.249000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 247,
+    "before_root_ids": "[\"720575940604938162\", \"720575940629231658\"]",
+    "before_l2_counts": "[247, 1815]",
+    "before_total_l2": 2062,
+    "after_root_ids": "[\"720575940628516857\"]",
+    "after_l2_counts": "[2062]",
+    "after_total_l2": 2062,
+    "delta_l2": 0
+   },
+   "root_783": {
+    "roots": [
+     "720575940609082180"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": false,
+    "super_class": [
+     "ascending"
+    ]
+   }
+  },
+  {
+   "operation_id": "2315553",
+   "role": "added",
+   "split": "test",
+   "row": {
+    "operation_id": "2315553",
+    "operation_type": "merge",
+    "timestamp_utc": "2022-11-03 00:53:38.402000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 119,
+    "before_root_ids": "[\"720575940615658306\", \"720575940618858363\"]",
+    "before_l2_counts": "[119, 122]",
+    "before_total_l2": 241,
+    "after_root_ids": "[\"720575940630678902\"]",
+    "after_l2_counts": "[240]",
+    "after_total_l2": 240,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940630678902"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "optic"
+    ]
+   }
+  },
+  {
+   "operation_id": "1760293",
+   "role": "rejected",
+   "split": "test",
+   "row": {
+    "operation_id": "1760293",
+    "operation_type": "merge",
+    "timestamp_utc": "2022-07-28 02:05:51.472000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 189,
+    "before_root_ids": "[\"720575940632405421\", \"720575940632405677\"]",
+    "before_l2_counts": "[458, 189]",
+    "before_total_l2": 647,
+    "after_root_ids": "[\"720575940626760458\"]",
+    "after_l2_counts": "[646]",
+    "after_total_l2": 646,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940612854130"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "optic"
+    ]
+   },
+   "user_rejected": true
+  },
+  {
+   "operation_id": "221731",
+   "role": "added",
+   "split": "val",
+   "row": {
+    "operation_id": "221731",
+    "operation_type": "merge",
+    "timestamp_utc": "2020-10-28 17:28:26.580000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 120,
+    "before_root_ids": "[\"720575940620280525\", \"720575940653702273\"]",
+    "before_l2_counts": "[120, 1079]",
+    "before_total_l2": 1199,
+    "after_root_ids": "[\"720575940620192726\"]",
+    "after_l2_counts": "[1198]",
+    "after_total_l2": 1198,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940634688151"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "21620",
+   "role": "added",
+   "split": "val",
+   "row": {
+    "operation_id": "21620",
+    "operation_type": "merge",
+    "timestamp_utc": "2019-10-23 17:40:11.555000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 177,
+    "before_root_ids": "[\"720575940603603121\", \"720575940613436614\"]",
+    "before_l2_counts": "[177, 986]",
+    "before_total_l2": 1163,
+    "after_root_ids": "[\"720575940613436870\"]",
+    "after_l2_counts": "[1163]",
+    "after_total_l2": 1163,
+    "delta_l2": 0
+   },
+   "root_783": {
+    "roots": [
+     "720575940617064532"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "2248",
+   "role": "added",
+   "split": "train",
+   "row": {
+    "operation_id": "2248",
+    "operation_type": "merge",
+    "timestamp_utc": "2019-08-08 18:29:35.341000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 129,
+    "before_root_ids": "[\"720575940621839177\", \"720575940625289103\"]",
+    "before_l2_counts": "[3460, 129]",
+    "before_total_l2": 3589,
+    "after_root_ids": "[\"720575940649787126\"]",
+    "after_l2_counts": "[3588]",
+    "after_total_l2": 3588,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940631200327"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "406375",
+   "role": "added",
+   "split": "train",
+   "row": {
+    "operation_id": "406375",
+    "operation_type": "merge",
+    "timestamp_utc": "2021-04-29 18:55:58.961000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 255,
+    "before_root_ids": "[\"720575940618843433\", \"720575940624661630\"]",
+    "before_l2_counts": "[484, 255]",
+    "before_total_l2": 739,
+    "after_root_ids": "[\"720575940616068637\"]",
+    "after_l2_counts": "[739]",
+    "after_total_l2": 739,
+    "delta_l2": 0
+   },
+   "root_783": {
+    "roots": [
+     "720575940638114357"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "413716",
+   "role": "added",
+   "split": "test",
+   "row": {
+    "operation_id": "413716",
+    "operation_type": "merge",
+    "timestamp_utc": "2021-05-04 15:01:29.655000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 109,
+    "before_root_ids": "[\"720575940617319465\", \"720575940628301408\"]",
+    "before_l2_counts": "[109, 707]",
+    "before_total_l2": 816,
+    "after_root_ids": "[\"720575940645324420\"]",
+    "after_l2_counts": "[816]",
+    "after_total_l2": 816,
+    "delta_l2": 0
+   },
+   "root_783": {
+    "roots": [
+     "720575940636669918"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "939229",
+   "role": "added",
+   "split": "test",
+   "row": {
+    "operation_id": "939229",
+    "operation_type": "merge",
+    "timestamp_utc": "2022-01-14 05:04:07.036000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 242,
+    "before_root_ids": "[\"720575940608513565\", \"720575940609323128\"]",
+    "before_l2_counts": "[242, 1206]",
+    "before_total_l2": 1448,
+    "after_root_ids": "[\"720575940631513517\"]",
+    "after_l2_counts": "[1448]",
+    "after_total_l2": 1448,
+    "delta_l2": 0
+   },
+   "root_783": {
+    "roots": [
+     "720575940617493078"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "181810",
+   "role": "added",
+   "split": "val",
+   "row": {
+    "operation_id": "181810",
+    "operation_type": "merge",
+    "timestamp_utc": "2020-08-18 12:52:58.072000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 109,
+    "before_root_ids": "[\"720575940610741270\", \"720575940615954693\"]",
+    "before_l2_counts": "[109, 205]",
+    "before_total_l2": 314,
+    "after_root_ids": "[\"720575940627342274\"]",
+    "after_l2_counts": "[313]",
+    "after_total_l2": 313,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940617573922"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "320317",
+   "role": "added",
+   "split": "val",
+   "row": {
+    "operation_id": "320317",
+    "operation_type": "merge",
+    "timestamp_utc": "2021-02-23 13:52:58.831000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 107,
+    "before_root_ids": "[\"720575940630520672\", \"720575940638976219\"]",
+    "before_l2_counts": "[107, 113]",
+    "before_total_l2": 220,
+    "after_root_ids": "[\"720575940620698317\"]",
+    "after_l2_counts": "[220]",
+    "after_total_l2": 220,
+    "delta_l2": 0
+   },
+   "root_783": {
+    "roots": [
+     "720575940619435399"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "135757",
+   "role": "added",
+   "split": "test",
+   "row": {
+    "operation_id": "135757",
+    "operation_type": "merge",
+    "timestamp_utc": "2020-06-08 13:43:23.797000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 143,
+    "before_root_ids": "[\"720575940629441081\", \"720575940644952196\"]",
+    "before_l2_counts": "[198, 143]",
+    "before_total_l2": 341,
+    "after_root_ids": "[\"720575940628099036\"]",
+    "after_l2_counts": "[340]",
+    "after_total_l2": 340,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940625844721"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "201532",
+   "role": "added",
+   "split": "train",
+   "row": {
+    "operation_id": "201532",
+    "operation_type": "merge",
+    "timestamp_utc": "2020-09-17 13:51:16.018000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 137,
+    "before_root_ids": "[\"720575940603354912\", \"720575940629795688\"]",
+    "before_l2_counts": "[189, 137]",
+    "before_total_l2": 326,
+    "after_root_ids": "[\"720575940617310769\"]",
+    "after_l2_counts": "[325]",
+    "after_total_l2": 325,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940641251712"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "390955",
+   "role": "added",
+   "split": "test",
+   "row": {
+    "operation_id": "390955",
+    "operation_type": "merge",
+    "timestamp_utc": "2021-04-20 14:41:14.013000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 289,
+    "before_root_ids": "[\"720575940625254970\", \"720575940628349148\"]",
+    "before_l2_counts": "[764, 289]",
+    "before_total_l2": 1053,
+    "after_root_ids": "[\"720575940616046877\"]",
+    "after_l2_counts": "[1052]",
+    "after_total_l2": 1052,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940627239482"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "35563",
+   "role": "added",
+   "split": "test",
+   "row": {
+    "operation_id": "35563",
+    "operation_type": "merge",
+    "timestamp_utc": "2019-12-17 19:28:05.552000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 135,
+    "before_root_ids": "[\"720575940609648281\", \"720575940630414381\"]",
+    "before_l2_counts": "[1270, 135]",
+    "before_total_l2": 1405,
+    "after_root_ids": "[\"720575940618552685\"]",
+    "after_l2_counts": "[1404]",
+    "after_total_l2": 1404,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940622910989"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "971276",
+   "role": "added",
+   "split": "train",
+   "row": {
+    "operation_id": "971276",
+    "operation_type": "merge",
+    "timestamp_utc": "2022-01-24 17:28:58.034000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 199,
+    "before_root_ids": "[\"720575940624978972\", \"720575940626346414\"]",
+    "before_l2_counts": "[625, 199]",
+    "before_total_l2": 824,
+    "after_root_ids": "[\"720575940612997031\"]",
+    "after_l2_counts": "[824]",
+    "after_total_l2": 824,
+    "delta_l2": 0
+   },
+   "root_783": {
+    "roots": [
+     "720575940620975696"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "741953",
+   "role": "added",
+   "split": "val",
+   "row": {
+    "operation_id": "741953",
+    "operation_type": "merge",
+    "timestamp_utc": "2021-11-08 13:07:42.602000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 131,
+    "before_root_ids": "[\"720575940614247730\", \"720575940621397143\"]",
+    "before_l2_counts": "[598, 131]",
+    "before_total_l2": 729,
+    "after_root_ids": "[\"720575940630096440\"]",
+    "after_l2_counts": "[729]",
+    "after_total_l2": 729,
+    "delta_l2": 0
+   },
+   "root_783": {
+    "roots": [
+     "720575940626721881"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "visual_projection"
+    ]
+   }
+  },
+  {
+   "operation_id": "1515811",
+   "role": "added",
+   "split": "val",
+   "row": {
+    "operation_id": "1515811",
+    "operation_type": "merge",
+    "timestamp_utc": "2022-05-24 11:15:38.594000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 113,
+    "before_root_ids": "[\"720575940619834758\", \"720575940622746762\"]",
+    "before_l2_counts": "[3742, 113]",
+    "before_total_l2": 3855,
+    "after_root_ids": "[\"720575940619395207\"]",
+    "after_l2_counts": "[3854]",
+    "after_total_l2": 3854,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940606354633"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "1253070",
+   "role": "added",
+   "split": "train",
+   "row": {
+    "operation_id": "1253070",
+    "operation_type": "merge",
+    "timestamp_utc": "2022-03-28 05:54:37.887000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 130,
+    "before_root_ids": "[\"720575940630600076\", \"720575940630975629\"]",
+    "before_l2_counts": "[507, 130]",
+    "before_total_l2": 637,
+    "after_root_ids": "[\"720575940638710845\"]",
+    "after_l2_counts": "[637]",
+    "after_total_l2": 637,
+    "delta_l2": 0
+   },
+   "root_783": {
+    "roots": [
+     "720575940638710845"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": []
+   }
+  },
+  {
+   "operation_id": "509243",
+   "role": "added",
+   "split": "val",
+   "row": {
+    "operation_id": "509243",
+    "operation_type": "merge",
+    "timestamp_utc": "2021-07-20 05:22:56.562000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 533,
+    "before_root_ids": "[\"720575940612169169\", \"720575940619030256\"]",
+    "before_l2_counts": "[533, 940]",
+    "before_total_l2": 1473,
+    "after_root_ids": "[\"720575940612781458\"]",
+    "after_l2_counts": "[1473]",
+    "after_total_l2": 1473,
+    "delta_l2": 0
+   },
+   "root_783": {
+    "roots": [
+     "720575940628799509"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "1106508",
+   "role": "added",
+   "split": "train",
+   "row": {
+    "operation_id": "1106508",
+    "operation_type": "merge",
+    "timestamp_utc": "2022-02-22 16:32:15.562000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 103,
+    "before_root_ids": "[\"720575940601751837\", \"720575940638379379\"]",
+    "before_l2_counts": "[166, 103]",
+    "before_total_l2": 269,
+    "after_root_ids": "[\"720575940632276706\"]",
+    "after_l2_counts": "[269]",
+    "after_total_l2": 269,
+    "delta_l2": 0
+   },
+   "root_783": {
+    "roots": [
+     "720575940617051293"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "visual_projection"
+    ]
+   }
+  },
+  {
+   "operation_id": "1617222",
+   "role": "added",
+   "split": "train",
+   "row": {
+    "operation_id": "1617222",
+    "operation_type": "merge",
+    "timestamp_utc": "2022-06-25 21:18:46.491000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 1947,
+    "before_root_ids": "[\"720575940616792925\", \"720575940622409864\"]",
+    "before_l2_counts": "[1947, 7814]",
+    "before_total_l2": 9761,
+    "after_root_ids": "[\"720575940611749290\"]",
+    "after_l2_counts": "[9760]",
+    "after_total_l2": 9760,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940629513222"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": false,
+    "super_class": [
+     "optic"
+    ]
+   }
+  },
+  {
+   "operation_id": "119900",
+   "role": "added",
+   "split": "train",
+   "row": {
+    "operation_id": "119900",
+    "operation_type": "merge",
+    "timestamp_utc": "2020-05-17 08:35:53.655000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 120,
+    "before_root_ids": "[\"720575940622511540\", \"720575940623283728\"]",
+    "before_l2_counts": "[120, 296]",
+    "before_total_l2": 416,
+    "after_root_ids": "[\"720575940621156234\"]",
+    "after_l2_counts": "[415]",
+    "after_total_l2": 415,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940618559515"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "optic"
+    ]
+   }
+  },
+  {
+   "operation_id": "149687",
+   "role": "added",
+   "split": "train",
+   "row": {
+    "operation_id": "149687",
+    "operation_type": "merge",
+    "timestamp_utc": "2020-06-29 02:34:57.667000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 124,
+    "before_root_ids": "[\"720575940614185609\", \"720575940624038940\"]",
+    "before_l2_counts": "[124, 458]",
+    "before_total_l2": 582,
+    "after_root_ids": "[\"720575940635424990\"]",
+    "after_l2_counts": "[581]",
+    "after_total_l2": 581,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940643558692"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "209305",
+   "role": "added",
+   "split": "train",
+   "row": {
+    "operation_id": "209305",
+    "operation_type": "merge",
+    "timestamp_utc": "2020-09-29 17:26:25.991000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 229,
+    "before_root_ids": "[\"720575940612994077\", \"720575940618841072\"]",
+    "before_l2_counts": "[229, 1439]",
+    "before_total_l2": 1668,
+    "after_root_ids": "[\"720575940619134068\"]",
+    "after_l2_counts": "[1668]",
+    "after_total_l2": 1668,
+    "delta_l2": 0
+   },
+   "root_783": {
+    "roots": [
+     "720575940610621026"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "327759",
+   "role": "added",
+   "split": "train",
+   "row": {
+    "operation_id": "327759",
+    "operation_type": "merge",
+    "timestamp_utc": "2021-02-27 22:44:09.932000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 198,
+    "before_root_ids": "[\"720575940607252849\", \"720575940628012863\"]",
+    "before_l2_counts": "[664, 198]",
+    "before_total_l2": 862,
+    "after_root_ids": "[\"720575940615679645\"]",
+    "after_l2_counts": "[861]",
+    "after_total_l2": 861,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940639210915"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "optic"
+    ]
+   }
+  },
+  {
+   "operation_id": "218693",
+   "role": "added",
+   "split": "train",
+   "row": {
+    "operation_id": "218693",
+    "operation_type": "merge",
+    "timestamp_utc": "2020-10-21 14:57:46.151000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 165,
+    "before_root_ids": "[\"720575940615568930\", \"720575940618407664\"]",
+    "before_l2_counts": "[165, 172]",
+    "before_total_l2": 337,
+    "after_root_ids": "[\"720575940609963443\"]",
+    "after_l2_counts": "[336]",
+    "after_total_l2": 336,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940622637575"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "2280218",
+   "role": "added",
+   "split": "test",
+   "row": {
+    "operation_id": "2280218",
+    "operation_type": "merge",
+    "timestamp_utc": "2022-10-26 17:47:28.908000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 175,
+    "before_root_ids": "[\"720575940620554411\", \"720575940622097246\"]",
+    "before_l2_counts": "[249, 175]",
+    "before_total_l2": 424,
+    "after_root_ids": "[\"720575940626905240\"]",
+    "after_l2_counts": "[423]",
+    "after_total_l2": 423,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940640749171"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "optic"
+    ]
+   }
+  },
+  {
+   "operation_id": "1279884",
+   "role": "added",
+   "split": "test",
+   "row": {
+    "operation_id": "1279884",
+    "operation_type": "merge",
+    "timestamp_utc": "2022-03-31 12:25:13.238000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 119,
+    "before_root_ids": "[\"720575940618005883\", \"720575940625644925\"]",
+    "before_l2_counts": "[119, 854]",
+    "before_total_l2": 973,
+    "after_root_ids": "[\"720575940628833280\"]",
+    "after_l2_counts": "[972]",
+    "after_total_l2": 972,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940631222844"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   },
+   "replaces_rejected": {
+    "operation_id": "1760293",
+    "task_id": "t_7df2a7c4"
+   }
+  },
+  {
+   "operation_id": "533610",
+   "role": "spare",
+   "split": null,
+   "row": {
+    "operation_id": "533610",
+    "operation_type": "merge",
+    "timestamp_utc": "2021-08-06 20:53:47.248000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 346,
+    "before_root_ids": "[\"720575940610509285\", \"720575940616770358\"]",
+    "before_l2_counts": "[346, 372]",
+    "before_total_l2": 718,
+    "after_root_ids": "[\"720575940626209223\"]",
+    "after_l2_counts": "[717]",
+    "after_total_l2": 717,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940622331830"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "optic"
+    ]
+   }
+  },
+  {
+   "operation_id": "901225",
+   "role": "spare",
+   "split": null,
+   "row": {
+    "operation_id": "901225",
+    "operation_type": "merge",
+    "timestamp_utc": "2022-01-03 05:40:58.667000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 113,
+    "before_root_ids": "[\"720575940615361622\", \"720575940621499149\"]",
+    "before_l2_counts": "[201, 113]",
+    "before_total_l2": 314,
+    "after_root_ids": "[\"720575940632407065\"]",
+    "after_l2_counts": "[313]",
+    "after_total_l2": 313,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940611909861"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "508528",
+   "role": "spare",
+   "split": null,
+   "row": {
+    "operation_id": "508528",
+    "operation_type": "merge",
+    "timestamp_utc": "2021-07-19 14:26:44.199000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 118,
+    "before_root_ids": "[\"720575940624977000\", \"720575940630378065\"]",
+    "before_l2_counts": "[339, 118]",
+    "before_total_l2": 457,
+    "after_root_ids": "[\"720575940626903119\"]",
+    "after_l2_counts": "[456]",
+    "after_total_l2": 456,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940621101191"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "306246",
+   "role": "spare",
+   "split": null,
+   "row": {
+    "operation_id": "306246",
+    "operation_type": "merge",
+    "timestamp_utc": "2021-02-08 21:03:03.399000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 109,
+    "before_root_ids": "[\"720575940625430289\", \"720575940628551119\"]",
+    "before_l2_counts": "[109, 144]",
+    "before_total_l2": 253,
+    "after_root_ids": "[\"720575940615333817\"]",
+    "after_l2_counts": "[252]",
+    "after_total_l2": 252,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940606477746"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "visual_projection"
+    ]
+   }
+  },
+  {
+   "operation_id": "820735",
+   "role": "spare",
+   "split": null,
+   "row": {
+    "operation_id": "820735",
+    "operation_type": "merge",
+    "timestamp_utc": "2021-12-07 19:02:58.587000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 587,
+    "before_root_ids": "[\"720575940619983856\", \"720575940642130888\"]",
+    "before_l2_counts": "[587, 1287]",
+    "before_total_l2": 1874,
+    "after_root_ids": "[\"720575940621332685\"]",
+    "after_l2_counts": "[1873]",
+    "after_total_l2": 1873,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940617205179"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  },
+  {
+   "operation_id": "1220250",
+   "role": "spare",
+   "split": null,
+   "row": {
+    "operation_id": "1220250",
+    "operation_type": "merge",
+    "timestamp_utc": "2022-03-21 13:03:11.512000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 182,
+    "before_root_ids": "[\"720575940616759709\", \"720575940626583158\"]",
+    "before_l2_counts": "[182, 296]",
+    "before_total_l2": 478,
+    "after_root_ids": "[\"720575940630588984\"]",
+    "after_l2_counts": "[477]",
+    "after_total_l2": 477,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940607527090"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "optic"
+    ]
+   }
+  },
+  {
+   "operation_id": "676979",
+   "role": "spare",
+   "split": null,
+   "row": {
+    "operation_id": "676979",
+    "operation_type": "merge",
+    "timestamp_utc": "2021-10-18 13:50:10.298000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 153,
+    "before_root_ids": "[\"720575940633022143\", \"720575940639720321\"]",
+    "before_l2_counts": "[949, 153]",
+    "before_total_l2": 1102,
+    "after_root_ids": "[\"720575940629562699\"]",
+    "after_l2_counts": "[1101]",
+    "after_total_l2": 1101,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940622104097"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": []
+   }
+  },
+  {
+   "operation_id": "84006",
+   "role": "spare",
+   "split": null,
+   "row": {
+    "operation_id": "84006",
+    "operation_type": "merge",
+    "timestamp_utc": "2020-03-24 15:38:35.476000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 206,
+    "before_root_ids": "[\"720575940606853827\", \"720575940639792781\"]",
+    "before_l2_counts": "[2102, 206]",
+    "before_total_l2": 2308,
+    "after_root_ids": "[\"720575940621451703\"]",
+    "after_l2_counts": "[2307]",
+    "after_total_l2": 2307,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940628908548"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "optic"
+    ]
+   }
+  },
+  {
+   "operation_id": "1309419",
+   "role": "spare",
+   "split": null,
+   "row": {
+    "operation_id": "1309419",
+    "operation_type": "merge",
+    "timestamp_utc": "2022-04-06 05:51:42.679000+00:00",
+    "filter_side": "before",
+    "min_l2_count": 154,
+    "before_root_ids": "[\"720575940641195149\", \"720575940641195405\"]",
+    "before_l2_counts": "[154, 1373]",
+    "before_total_l2": 1527,
+    "after_root_ids": "[\"720575940644288366\"]",
+    "after_l2_counts": "[1526]",
+    "after_total_l2": 1526,
+    "delta_l2": -1
+   },
+   "root_783": {
+    "roots": [
+     "720575940606010057"
+    ],
+    "classified": true,
+    "proofread": true,
+    "tagged": false,
+    "nucleus": true,
+    "super_class": [
+     "central"
+    ]
+   }
+  }
+ ],
+ "sampler": {
+  "seed": 42,
+  "min_operation_id": 1,
+  "max_operation_id": 3000000,
+  "l2_count_threshold": 100,
+  "source": "flywire-edit-sampling scripts/sample_operations.py @ 05f9f38",
+  "ids_drawn": 15200,
+  "rejected": {
+   "683013": "tagged non-neuron",
+   "680652": "screen: not one root at 783 (2)",
+   "2561919": "screen: not one root at 783 (2)",
+   "365875": "screen: not a classified neuron at 783",
+   "756681": "tagged non-neuron",
+   "418181": "screen: not a classified neuron at 783",
+   "1178947": "screen: not a classified neuron at 783",
+   "1827385": "tagged non-neuron",
+   "650273": "screen: not a classified neuron at 783"
+  }
+ }
+}

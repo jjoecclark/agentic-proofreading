@@ -1,7 +1,7 @@
 {
  "state_version": "1",
- "task_id": "t_b3757d28",
- "timestamp_utc": "2021-10-01T07:03:12.767000+00:00",
+ "task_id": "t_9b412bf0",
+ "timestamp_utc": "2022-03-11T07:03:24.374000+00:00",
  "neuroglancer": {
   "layers": [
    {
@@ -14,10 +14,10 @@
     "name": "segments",
     "source": "graphene://https://prod.flywire-daf.com/segmentation/1.0/flywire_public",
     "segments": [
-     "720575940622423625",
-     "720575940615638109"
+     "720575940619176385",
+     "720575940637896558"
     ],
-    "timestamp": "1633071792.767000"
+    "timestamp": "1646982204.374000"
    }
   ]
  }

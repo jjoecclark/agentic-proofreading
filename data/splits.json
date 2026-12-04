@@ -1,26 +1,33 @@
 {
- "splits_version": "4",
+ "splits_version": "6",
  "seed": 0,
- "operations_csv": "data/operations_v4.csv",
- "operations_csv_sha256": "4d44f1b3360badb621b3703fe683fbcb84825dc5251230cde1d2cf5a5711332c",
+ "operations_csv": "data/operations_v6.csv",
+ "operations_csv_sha256": "0055e5be84e93c1a5a0e96b63ce44686ca0f78b7dee129de0d5b5ba15fefe6dd",
  "train": [
   "1703",
+  "2248",
   "14872",
   "21297",
   "33028",
   "39637",
   "48843",
+  "119900",
   "122722",
   "138792",
+  "149687",
   "150916",
   "151252",
   "170433",
   "172731",
   "200505",
+  "201532",
   "203725",
+  "209305",
   "216270",
+  "218693",
   "226818",
   "236766",
+  "252393",
   "254020",
   "255785",
   "265629",
@@ -31,13 +38,17 @@
   "285012",
   "288890",
   "290299",
+  "293539",
   "308415",
   "311888",
   "313862",
   "314746",
   "323256",
+  "327759",
   "356336",
+  "401942",
   "404766",
+  "406375",
   "419399",
   "434119",
   "447337",
@@ -45,6 +56,7 @@
   "472611",
   "489172",
   "521089",
+  "525280",
   "574094",
   "594901",
   "607804",
@@ -59,22 +71,32 @@
   "801033",
   "815064",
   "828030",
+  "834662",
   "849717",
   "849939",
+  "904733",
   "930661",
+  "971276",
+  "974864",
   "1044850",
   "1073853",
   "1100805",
+  "1106508",
   "1119303",
   "1121242",
+  "1177578",
   "1194567",
   "1247575",
+  "1253070",
   "1255686",
   "1316359",
   "1433648",
   "1475511",
   "1527537",
+  "1569752",
   "1569933",
+  "1570866",
+  "1617222",
   "1643991",
   "1681099",
   "1693822",
@@ -95,35 +117,48 @@
   "1932290",
   "1974218",
   "2128260",
+  "2173888",
   "2309563",
   "2382572",
   "2393538",
   "2402661",
   "2403585",
+  "2417689",
   "2443964",
+  "2561624",
   "2584011",
   "2764383",
+  "2789541",
   "2951524"
  ],
  "val": [
   "4557",
-  "38343",
+  "21620",
+  "47021",
+  "78283",
   "148169",
+  "181810",
+  "187635",
   "204905",
+  "221731",
+  "257817",
   "265790",
   "283253",
   "294020",
   "296802",
   "297846",
   "306095",
+  "320317",
   "381244",
   "390866",
   "424844",
   "430284",
+  "437522",
   "451050",
   "464972",
   "485376",
   "496211",
+  "509243",
   "513895",
   "587968",
   "594735",
@@ -131,21 +166,24 @@
   "642262",
   "716744",
   "737963",
+  "741953",
   "752423",
   "787647",
-  "790278",
   "798120",
   "920279",
   "940490",
   "963731",
+  "991519",
   "1114432",
   "1178603",
   "1256658",
   "1263135",
   "1281242",
   "1416495",
+  "1515811",
   "1858345",
   "1970355",
+  "1997757",
   "2166376",
   "2191695",
   "2198312",
@@ -159,13 +197,17 @@
  ],
  "test": [
   "1781",
+  "17535",
+  "35563",
   "44923",
+  "135757",
   "166689",
   "216091",
   "229897",
   "234621",
   "266383",
   "297767",
+  "301737",
   "306072",
   "320079",
   "329201",
@@ -173,25 +215,30 @@
   "358083",
   "372763",
   "382625",
+  "390955",
+  "413716",
   "418222",
   "421638",
   "445165",
   "478249",
   "506203",
   "552823",
+  "597131",
   "621832",
-  "632411",
   "642557",
   "702968",
   "795349",
+  "939229",
   "1000918",
   "1009428",
   "1018585",
   "1066637",
   "1097034",
   "1129604",
+  "1196852",
   "1218765",
   "1233390",
+  "1279884",
   "1310640",
   "1444308",
   "1537058",
@@ -200,198 +247,310 @@
   "1662496",
   "1704099",
   "1886543",
+  "1919031",
   "1968341",
   "2050121",
+  "2133281",
+  "2280218",
+  "2315553",
   "2395131",
   "2399320",
   "2417397",
   "2515833",
-  "2644454",
-  "2759879"
+  "2644454"
  ],
  "replaced": {
-  "625179": "801033",
-  "1469088": "1693822",
-  "1715495": "1194567",
-  "1954864": "254020",
-  "397262": "1114432",
-  "463181": "737963",
-  "748331": "390866",
-  "920985": "451050",
-  "2041034": "752423",
-  "2467890": "204905",
-  "2678636": "1970355",
-  "2885420": "798120",
-  "589902": "2395131",
-  "1107821": "358083",
-  "1443737": "1781",
-  "2192411": "2644454"
+  "1760293": "1279884"
  },
- "replacement_rule": "split tasks the user flagged as glia by eye (data/glia_flagged.json) were replaced, one for one within their split, by the split's next candidates in the source sampler's draw order (data/glia_candidates.json: survived to 783, not tagged, both sides of the cut classified neurons at 783), skipping candidates the user rejected",
+ "replacement_rule": "merge candidates the user rejected in review (truth/merge_review/) were replaced, one for one in their split, by the next spare of data/merge_candidates.json in draw order",
  "previous": {
-  "splits_version": "3",
+  "splits_version": "5",
   "seed": 0,
-  "operations_csv": "data/operations_v3.csv",
-  "operations_csv_sha256": "cc5a2dad5e6802f6dd9f0c1880b3cabebb55d4f802c220b90c2129cd7446a4be",
+  "operations_csv": "data/operations_v5.csv",
+  "operations_csv_sha256": "05f90d3f81ab0eafee3978ab0ef69f22701c5350c895e7caee1c83a23846cfa7",
   "replaced": {
-   "740745": "2759879",
-   "1030065": "33028",
-   "192202": "1316359",
-   "881125": "748331",
-   "211982": "2885420",
-   "487546": "574094",
-   "578258": "1715495",
-   "581233": "397262",
-   "233779": "849717",
-   "2797838": "1954864",
-   "1489989": "2467890",
-   "196985": "2369331",
-   "268310": "1443737",
-   "754713": "2678636",
-   "1746907": "2198312",
-   "354391": "2128260"
+   "38343": "257817",
+   "790278": "78283",
+   "632411": "1196852",
+   "2759879": "597131"
   },
-  "replaced_non_neuron_roots": {
-   "192202": [
-    "720575940626000670"
+  "added": {
+   "train": [
+    "252393",
+    "1177578",
+    "2173888",
+    "2561624",
+    "401942",
+    "834662",
+    "974864",
+    "1570866",
+    "293539",
+    "2417689",
+    "1569752",
+    "2789541",
+    "904733",
+    "525280",
+    "2248",
+    "406375",
+    "201532",
+    "971276",
+    "1253070",
+    "1106508",
+    "1617222",
+    "119900",
+    "149687",
+    "209305",
+    "327759",
+    "218693"
    ],
-   "881125": [
-    "720575940612236269"
+   "val": [
+    "437522",
+    "47021",
+    "991519",
+    "1997757",
+    "187635",
+    "221731",
+    "21620",
+    "181810",
+    "320317",
+    "741953",
+    "1515811",
+    "509243"
    ],
-   "211982": [
-    "720575940630762690"
-   ],
-   "487546": [
-    "720575940614868274"
-   ],
-   "578258": [
-    "720575940612444825"
-   ],
-   "740745": [
-    "720575940629637195"
-   ],
-   "581233": [
-    "720575940614202930"
-   ],
-   "233779": [
-    "720575940606494398"
-   ],
-   "1030065": [
-    "720575940625786672"
-   ],
-   "2797838": [
-    "720575940618921044"
-   ],
-   "1489989": [
-    "720575940632468525"
-   ],
-   "354391": [
-    "720575940629978103"
-   ],
-   "196985": [
-    "720575940647161220"
-   ],
-   "268310": [
-    "720575940629791708"
-   ],
-   "754713": [
-    "720575940619646622"
-   ],
-   "1746907": [
-    "720575940621190388"
+   "test": [
+    "2133281",
+    "301737",
+    "17535",
+    "1919031",
+    "2315553",
+    "1760293",
+    "413716",
+    "939229",
+    "135757",
+    "390955",
+    "35563",
+    "2280218"
    ]
   },
-  "replacement_rule": "edits whose edited supervoxels lie, at public materialization 783, on a root tagged /glia|astrocyte|not a neuron|not_a_neuron|trachea/ in neuron_information_v2 were replaced, per type and in the source sampler's draw order, by the next eligible operations that are not (splits: that also survived); each replacement takes the replaced one's slot",
-  "sampler": {
-   "seed": 42,
-   "min_operation_id": 1,
-   "max_operation_id": 3000000,
-   "l2_count_threshold": 100,
-   "source": "flywire-edit-sampling scripts/sample_operations.py @ 05f9f38",
-   "ids_drawn": 16384,
-   "rejected": {
-    "618048": "split did not survive",
-    "572558": "split did not survive",
-    "407653": "split did not survive",
-    "730842": "split did not survive",
-    "1310819": "split did not survive",
-    "847535": "split did not survive",
-    "391497": "split did not survive",
-    "762878": "split did not survive",
-    "383366": "split did not survive",
-    "220019": "split did not survive",
-    "519228": "split did not survive",
-    "442127": "split did not survive",
-    "1525624": "split did not survive",
-    "414164": "split did not survive",
-    "1088944": "split did not survive",
-    "644628": "split did not survive",
-    "326353": "split did not survive",
-    "209177": "split did not survive",
-    "488480": "non-neuron roots ['720575940617537240']",
-    "2787096": "split did not survive",
-    "1270684": "non-neuron roots ['720575940633022690']",
-    "2254828": "split did not survive",
-    "1339676": "non-neuron roots ['720575940632106413']"
-   }
-  },
+  "replacement_rule": "merge tasks the user flagged as glia (data/glia_flagged.json, merges) were replaced, one for one within their split, and 50 merges added (train 26, val 12, test 12), from the source sampler's draw past every operation used so far (data/merge_candidates.json: not tagged, merged supervoxels in one classified neuron at 783, clean truth)",
   "previous": {
-   "splits_version": "2",
+   "splits_version": "4",
    "seed": 0,
-   "operations_csv": "data/operations_v2.csv",
-   "operations_csv_sha256": "438281377ef70d38da9b667d69e719c84620e223110b8c4f278f6b78ec3a2003",
+   "operations_csv": "data/operations_v4.csv",
+   "operations_csv_sha256": "4d44f1b3360badb621b3703fe683fbcb84825dc5251230cde1d2cf5a5711332c",
    "replaced": {
-    "618048": "306095",
-    "572558": "226818",
-    "407653": "594901",
-    "730842": "320079",
-    "1310819": "1800979",
-    "847535": "1932290",
-    "391497": "920985",
-    "762878": "419399",
-    "383366": "729801",
-    "220019": "296802",
-    "519228": "1469088",
-    "442127": "1475511",
-    "1525624": "354391",
-    "414164": "1847338",
-    "1088944": "1233390",
-    "644628": "2443964",
-    "326353": "1866497"
+    "625179": "801033",
+    "1469088": "1693822",
+    "1715495": "1194567",
+    "1954864": "254020",
+    "397262": "1114432",
+    "463181": "737963",
+    "748331": "390866",
+    "920985": "451050",
+    "2041034": "752423",
+    "2467890": "204905",
+    "2678636": "1970355",
+    "2885420": "798120",
+    "589902": "2395131",
+    "1107821": "358083",
+    "1443737": "1781",
+    "2192411": "2644454"
    },
-   "replacement_rule": "split operations whose source and sink supervoxels share a root at public materialization 783 were replaced, in the source sampler's draw order, by the next eligible splits that did not; each replacement takes the replaced split's slot",
-   "sampler": {
-    "seed": 42,
-    "min_operation_id": 1,
-    "max_operation_id": 3000000,
-    "l2_count_threshold": 100,
-    "source": "flywire-edit-sampling scripts/sample_operations.py @ 05f9f38",
-    "ids_drawn": 14784,
-    "eligible_splits": 118,
-    "eligible_not_surviving": [
-     "618048",
-     "572558",
-     "407653",
-     "730842",
-     "1310819",
-     "847535",
-     "391497",
-     "762878",
-     "383366",
-     "220019",
-     "519228",
-     "442127",
-     "1525624",
-     "414164",
-     "1088944",
-     "644628",
-     "326353",
-     "209177"
-    ]
-   },
+   "replacement_rule": "split tasks the user flagged as glia by eye (data/glia_flagged.json) were replaced, one for one within their split, by the split's next candidates in the source sampler's draw order (data/glia_candidates.json: survived to 783, not tagged, both sides of the cut classified neurons at 783), skipping candidates the user rejected",
    "previous": {
-    "splits_version": "1",
-    "operations_csv_sha256": "00a51c046bee2682ccf8a21efd7f02e772784abb51126efcfaf218b6fb948b61"
+    "splits_version": "3",
+    "seed": 0,
+    "operations_csv": "data/operations_v3.csv",
+    "operations_csv_sha256": "cc5a2dad5e6802f6dd9f0c1880b3cabebb55d4f802c220b90c2129cd7446a4be",
+    "replaced": {
+     "740745": "2759879",
+     "1030065": "33028",
+     "192202": "1316359",
+     "881125": "748331",
+     "211982": "2885420",
+     "487546": "574094",
+     "578258": "1715495",
+     "581233": "397262",
+     "233779": "849717",
+     "2797838": "1954864",
+     "1489989": "2467890",
+     "196985": "2369331",
+     "268310": "1443737",
+     "754713": "2678636",
+     "1746907": "2198312",
+     "354391": "2128260"
+    },
+    "replaced_non_neuron_roots": {
+     "192202": [
+      "720575940626000670"
+     ],
+     "881125": [
+      "720575940612236269"
+     ],
+     "211982": [
+      "720575940630762690"
+     ],
+     "487546": [
+      "720575940614868274"
+     ],
+     "578258": [
+      "720575940612444825"
+     ],
+     "740745": [
+      "720575940629637195"
+     ],
+     "581233": [
+      "720575940614202930"
+     ],
+     "233779": [
+      "720575940606494398"
+     ],
+     "1030065": [
+      "720575940625786672"
+     ],
+     "2797838": [
+      "720575940618921044"
+     ],
+     "1489989": [
+      "720575940632468525"
+     ],
+     "354391": [
+      "720575940629978103"
+     ],
+     "196985": [
+      "720575940647161220"
+     ],
+     "268310": [
+      "720575940629791708"
+     ],
+     "754713": [
+      "720575940619646622"
+     ],
+     "1746907": [
+      "720575940621190388"
+     ]
+    },
+    "replacement_rule": "edits whose edited supervoxels lie, at public materialization 783, on a root tagged /glia|astrocyte|not a neuron|not_a_neuron|trachea/ in neuron_information_v2 were replaced, per type and in the source sampler's draw order, by the next eligible operations that are not (splits: that also survived); each replacement takes the replaced one's slot",
+    "sampler": {
+     "seed": 42,
+     "min_operation_id": 1,
+     "max_operation_id": 3000000,
+     "l2_count_threshold": 100,
+     "source": "flywire-edit-sampling scripts/sample_operations.py @ 05f9f38",
+     "ids_drawn": 16384,
+     "rejected": {
+      "618048": "split did not survive",
+      "572558": "split did not survive",
+      "407653": "split did not survive",
+      "730842": "split did not survive",
+      "1310819": "split did not survive",
+      "847535": "split did not survive",
+      "391497": "split did not survive",
+      "762878": "split did not survive",
+      "383366": "split did not survive",
+      "220019": "split did not survive",
+      "519228": "split did not survive",
+      "442127": "split did not survive",
+      "1525624": "split did not survive",
+      "414164": "split did not survive",
+      "1088944": "split did not survive",
+      "644628": "split did not survive",
+      "326353": "split did not survive",
+      "209177": "split did not survive",
+      "488480": "non-neuron roots ['720575940617537240']",
+      "2787096": "split did not survive",
+      "1270684": "non-neuron roots ['720575940633022690']",
+      "2254828": "split did not survive",
+      "1339676": "non-neuron roots ['720575940632106413']"
+     }
+    },
+    "previous": {
+     "splits_version": "2",
+     "seed": 0,
+     "operations_csv": "data/operations_v2.csv",
+     "operations_csv_sha256": "438281377ef70d38da9b667d69e719c84620e223110b8c4f278f6b78ec3a2003",
+     "replaced": {
+      "618048": "306095",
+      "572558": "226818",
+      "407653": "594901",
+      "730842": "320079",
+      "1310819": "1800979",
+      "847535": "1932290",
+      "391497": "920985",
+      "762878": "419399",
+      "383366": "729801",
+      "220019": "296802",
+      "519228": "1469088",
+      "442127": "1475511",
+      "1525624": "354391",
+      "414164": "1847338",
+      "1088944": "1233390",
+      "644628": "2443964",
+      "326353": "1866497"
+     },
+     "replacement_rule": "split operations whose source and sink supervoxels share a root at public materialization 783 were replaced, in the source sampler's draw order, by the next eligible splits that did not; each replacement takes the replaced split's slot",
+     "sampler": {
+      "seed": 42,
+      "min_operation_id": 1,
+      "max_operation_id": 3000000,
+      "l2_count_threshold": 100,
+      "source": "flywire-edit-sampling scripts/sample_operations.py @ 05f9f38",
+      "ids_drawn": 14784,
+      "eligible_splits": 118,
+      "eligible_not_surviving": [
+       "618048",
+       "572558",
+       "407653",
+       "730842",
+       "1310819",
+       "847535",
+       "391497",
+       "762878",
+       "383366",
+       "220019",
+       "519228",
+       "442127",
+       "1525624",
+       "414164",
+       "1088944",
+       "644628",
+       "326353",
+       "209177"
+      ]
+     },
+     "previous": {
+      "splits_version": "1",
+      "operations_csv_sha256": "00a51c046bee2682ccf8a21efd7f02e772784abb51126efcfaf218b6fb948b61"
+     },
+     "counts": {
+      "train": {
+       "merge": 50,
+       "split": 50
+      },
+      "val": {
+       "merge": 25,
+       "split": 25
+      },
+      "test": {
+       "merge": 25,
+       "split": 25
+      }
+     }
+    },
+    "counts": {
+     "train": {
+      "merge": 50,
+      "split": 50
+     },
+     "val": {
+      "merge": 25,
+      "split": 25
+     },
+     "test": {
+      "merge": 25,
+      "split": 25
+     }
+    }
    },
    "counts": {
     "train": {
@@ -410,30 +569,30 @@
   },
   "counts": {
    "train": {
-    "merge": 50,
+    "merge": 76,
     "split": 50
    },
    "val": {
-    "merge": 25,
+    "merge": 37,
     "split": 25
    },
    "test": {
-    "merge": 25,
+    "merge": 37,
     "split": 25
    }
   }
  },
  "counts": {
   "train": {
-   "merge": 50,
+   "merge": 76,
    "split": 50
   },
   "val": {
-   "merge": 25,
+   "merge": 37,
    "split": 25
   },
   "test": {
-   "merge": 25,
+   "merge": 37,
    "split": 25
   }
  }

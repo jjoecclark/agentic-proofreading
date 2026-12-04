@@ -1,19 +1,21 @@
 # All settings for the outer harness (PLAN.md Section 10). Paths are relative to this file
 # unless they start with "/" or "~".
-config_version: "6"   # 2: proofread-neuron negatives, per-kind score, test every round; 3: val-or-train keep rule; 4: run profiles; 5: limits.probe_task_runs; 6: operations_v4 (glia splits replaced)
+config_version: "8"   # 8: operations_v6 (merge t_7df2a7c4 rejected in review, swapped for a spare); 7: operations_v5 (glia merges replaced, 50 merges added); 2: proofread-neuron negatives, per-kind score, test every round; 3: val-or-train keep rule; 4: run profiles; 5: limits.probe_task_runs; 6: operations_v4 (glia splits replaced)
 
 data:
-  # operations_v4.csv = the source's operations.csv (kept as data/operations.csv, sha256 00a51c046bee2682)
+  # operations_v6.csv = the source's operations.csv (kept as data/operations.csv, sha256 00a51c046bee2682)
   # with (v2) the 17 splits that did not survive to materialization 783 replaced by the next surviving
   # splits of the source sampler's own draw (build/replace_splits.py), then (v3) the 16 edits on a root
   # tagged glia / not a neuron / trachea replaced by the next clean ones (build/replace_edits.py), then
-  # (v4) the 16 split tasks the user flagged as glia by eye replaced (build/glia_candidates.py);
-  # data/splits.json version 4
-  operations_csv: data/operations_v4.csv
+  # (v4) the 16 split tasks the user flagged as glia by eye replaced (build/glia_candidates.py), then
+  # (v5) the 4 merge tasks the user flagged as glia replaced and 50 merges added, train 26 / val 12 /
+  # test 12 (build/glia_candidates.py --merges), then (v6) 1 merge the user rejected in review swapped
+  # for the next spare (--merge-reject); data/splits.json version 6
+  operations_csv: data/operations_v6.csv
   source_repo: https://github.com/brychang/flywire-edit-sampling
   source_commit: 05f9f38535748517937f630c4ccbc281cb7fc8eb
   source_path: outputs/operations.csv
-  sha256_prefix: 4d44f1b3360badb6            # of operations_csv; checked at startup (outer/config.py)
+  sha256_prefix: 0055e5be84e93c1a            # of operations_csv; checked at startup (outer/config.py)
 
 flywire:
   datastack: flywire_fafb_public              # CAVE token: caveclient's default secret file

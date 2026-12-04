@@ -357,6 +357,36 @@ Tests: `.venv/bin/python -m pytest -q` → 72 passed, 5 skipped (live); `--live`
   tasks/candidates/ and truth/glia_candidate_map.json.
 - Scores recorded before this (both runs) are on the old task set; they are not comparable split-for-split.
 
+## Glia in merge tasks: 4 replaced, 50 merges added (2026-12-04, user request)
+
+- Review: truth/merge_review/ (Spelunker links per merge task, the split monitor's link format; private,
+  since links carry root ids and edit points). The user flagged 4 merge tasks as glia: val t_16bafc7e,
+  t_28f685a2; test t_b3757d28, t_dde84f6e (data/glia_flagged.json version 2, key `merges`).
+- Screen: the merged supervoxels end, at 783, in one root that is a classified neuron
+  (hierarchical_neuron_annotations). 3 of the 4 flagged had come apart again by 783 (2 roots); the 4th is
+  one classified optic neuron, so no table catches it. 89 of the other 96 pass.
+- `build/glia_candidates.py --merges`: the source sampler's draw (seed 42) past every operation used or
+  turned down so far; eligible merge, not tagged, passes the screen, clean truth. 64 kept from 15,200 ids
+  (9 rejected): 4 replacements, 50 additions (train 26 / val 12 / test 12, user; slots shuffled, seed 42),
+  10 spares for rejections in review. Checkpointed in truth/merge_candidates.partial.json (resumes;
+  removed when done); run in tmux `merge_draw`. data/merge_candidates.json, truth/<op>.json.
+- `--merge-apply`: data/operations_v5.csv (sha256 05f90d3f81ab0eaf; flagged rows swapped, 50 appended) and
+  data/splits.json version 5; config_version 7 points at v5; build_states wrote 1050 task files, 0 problems.
+  Merges now train 76 / val 37 / test 37 (splits unchanged 50 / 25 / 25). Flagged -> new: val
+  t_16bafc7e->t_b222f76b, t_28f685a2->t_7c272bbc; test t_b3757d28->t_0f075d6f, t_dde84f6e->t_ca2d3acb.
+  tests/test_build.py expects 250 rows / 150 merges.
+- Backup of splits, task map, config and tasks/ in archive/before_merge_swap_2026-12-04/.
+- Next: the user reviews the 54 new and replacement merges (truth/merge_review/index.html); rejected ones
+  are swapped for the spares in draw order.
+- Scores recorded before this are on the old task set (merges only; the split-only run is unaffected).
+- Review: the user rejected test t_7df2a7c4 (a new merge); `--merge-reject t_7df2a7c4 --csv-version 6` gave its
+  slot to the first spare, now test t_a36dbc52: data/operations_v6.csv (sha256 0055e5be84e93c1a),
+  data/splits.json version 6, config_version 8; build_states 1050 files, 0 problems. 9 spares left. Backup in
+  archive/before_merge_reject_2026-12-04/. (While making it, the pre-v5 copies of splits.json, task_map.json and
+  config.yaml in archive/before_merge_swap_2026-12-04/ were overwritten by mistake; restored: splits and config
+  from git HEAD, the task map from the v5 map minus the 54 new plus the 4 flagged entries, checked against the
+  v4 splits and the backed-up task files.) The user accepted the other 53.
+
 ## Files added beyond PLAN.md Section 9 (for the user to confirm)
 
 `PROGRESS.md`; `__init__.py` files; `outer/config.py` (config loading, CSV hash check, token secret);
@@ -371,7 +401,8 @@ meta_revise.md}`; `services/tokens.py`; `services/httpserver.py`; `tasks/index.j
 `runs/build_negatives.log`, `runs/replace_edits.log` (2026-11-20); `archive/` (2026-11-22); `outer/dashboard_export.py`, `runs/dashboard/` (2026-11-22);
 `harnesses_split/`, `runs_split/`, `feedback_split/`, `outer/prompts/split_only/` (approved 2026-11-29);
 `build/glia_candidates.py`, `data/glia_flagged.json`, `data/glia_candidates.json`, `tasks/candidates/`,
-`truth/glia_candidate_map.json`, `data/operations_v4.csv` (2026-11-30).
+`truth/glia_candidate_map.json`, `data/operations_v4.csv` (2026-11-30);
+`data/merge_candidates.json`, `data/operations_v5.csv`, `data/operations_v6.csv`, `truth/merge_review/`, `truth/merge_candidates.log`, `truth/viewer/` (merge / no-merge viewer: extract.py, template.html, merge_viewer.html; published privately at https://claude.ai/artifact/Mgf2YKJMMQbrTiQDWy1zDS) (2026-12-04).
 New config keys: `config_version`, `data.source_path`, `data.sha256_prefix`, `flywire.*`,
 explicit cache prices, `limits.parallel_tasks`, `limits.meta_wall_s`, `world.socket`,
 `world.max_cutout_voxels`, `world.max_roots_per_call`, `proxy.socket`, `proxy.upstream`,

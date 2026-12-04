@@ -17,7 +17,8 @@ def test_operations_csv_pinned():
     cfg = load_config()  # checks the sha256 prefix
     assert sha256_file(cfg.path("data.operations_csv")).startswith(cfg["data"]["sha256_prefix"])
     rows = read_operations(cfg.path("data.operations_csv"))
-    assert len(rows) == 200 and sum(r["operation_type"] == "merge" for r in rows) == 100
+    # v5 (2026-12-04): 50 merges added to the 100 merges and 100 splits
+    assert len(rows) == 250 and sum(r["operation_type"] == "merge" for r in rows) == 150
     assert all(isinstance(x, str) and len(x) >= 17 for r in rows for x in r["before_root_ids"])
 
 
